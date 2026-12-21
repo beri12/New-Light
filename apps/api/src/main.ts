@@ -17,6 +17,11 @@ async function bootstrap(): Promise<void> {
   const config = app.get(ConfigService);
   const logger = new Logger('bootstrap');
 
+  // Requests arrive through the web app's /api rewrite. Trust only the proxy
+  // hops configured (default: loopback) so X-Forwarded-For cannot be spoofed
+  // to dodge rate limits.
+  app.set('trust proxy', process.env.TRUST_PROXY ?? 'loopback');
+
   app.setGlobalPrefix(config.get<string>('globalPrefix', 'api'));
   app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
   app.enableCors({

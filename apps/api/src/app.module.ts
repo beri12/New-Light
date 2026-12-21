@@ -11,7 +11,12 @@ import { BookingsModule } from './bookings/bookings.module';
 import { AuditModule } from './common/audit/audit.module';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 import configuration from './config/configuration';
+import { ContentModule } from './content/content.module';
 import { CouponsModule } from './coupons/coupons.module';
+import { EnquiriesModule } from './enquiries/enquiries.module';
+import { MailModule } from './mail/mail.service';
+import { AdminModule } from './admin/admin.module';
+import { MediaModule } from './media/media.module';
 import { DestinationsModule } from './destinations/destinations.module';
 import { EventsModule } from './events/events.module';
 import { ExperiencesModule } from './experiences/experiences.module';
@@ -29,11 +34,16 @@ import { VendorsModule } from './vendors/vendors.module';
 
 @Module({
   imports: [
-    ConfigModule.forRoot({ isGlobal: true, load: [configuration], cache: true }),
+    ConfigModule.forRoot({ isGlobal: true, load: [configuration], cache: true, envFilePath: ['.env', '../../.env'] }),
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 120 }]),
     ScheduleModule.forRoot(),
     PrismaModule,
     AuditModule,
+    MailModule,
+    ContentModule,
+    EnquiriesModule,
+    MediaModule,
+    AdminModule,
     AuthModule,
     UsersModule,
     DestinationsModule,

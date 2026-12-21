@@ -1,0 +1,67 @@
+{
+  "name": "@selam/content",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Localized starter content for the six site languages: seeds the database and backs the site when the API is unreachable",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --experimental-strip-types --no-warnings scripts/check-coverage.ts",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts",
+      "require": "./dist/index.js",
+      "default": "./src/index.ts"
+    },
+    "./locales": {
+      "types": "./src/locales.ts",
+      "import": "./src/locales.ts",
+      "require": "./dist/locales.js",
+      "default": "./src/locales.ts"
+    },
+    "./types": {
+      "types": "./src/types.ts",
+      "import": "./src/types.ts",
+      "require": "./dist/types.js",
+      "default": "./src/types.ts"
+    },
+    "./emails": {
+      "types": "./src/emails.ts",
+      "import": "./src/emails.ts",
+      "require": "./dist/emails.js",
+      "default": "./src/emails.ts"
+    },
+    "./enquiry": {
+      "types": "./src/enquiry.ts",
+      "import": "./src/enquiry.ts",
+      "require": "./dist/enquiry.js",
+      "default": "./src/enquiry.ts"
+    }
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "typesVersions": {
+    "*": {
+      "locales": [
+        "dist/locales.d.ts"
+      ],
+      "types": [
+        "dist/types.d.ts"
+      ],
+      "enquiry": [
+        "dist/enquiry.d.ts"
+      ],
+      "emails": [
+        "dist/emails.d.ts"
+      ]
+    }
+  }
+}

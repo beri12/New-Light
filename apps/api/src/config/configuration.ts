@@ -41,6 +41,10 @@ export interface AppConfig {
     secretAccessKey?: string;
     publicBaseUrl: string;
   };
+  /** Outgoing email. Without SMTP_HOST, messages are written to the log instead of sent. */
+  mail: { host?: string; port: number; secure: boolean; user?: string; password?: string; from: string; notify: string[] };
+  /** Local media library: files are written here and served under /api/media. */
+  uploads: { dir: string; maxImageBytes: number; maxVideoBytes: number };
 }
 
 const toInt = (value: string | undefined, fallback: number): number => {
@@ -116,5 +120,19 @@ export default (): AppConfig => ({
     accessKeyId: process.env.S3_ACCESS_KEY_ID || undefined,
     secretAccessKey: process.env.S3_SECRET_ACCESS_KEY || undefined,
     publicBaseUrl: process.env.S3_PUBLIC_BASE_URL ?? 'http://localhost:9000/selam-media',
+  },
+  mail: {
+    host: process.env.SMTP_HOST || undefined,
+    port: toInt(process.env.SMTP_PORT, 587),
+    secure: process.env.SMTP_SECURE === 'true',
+    user: process.env.SMTP_USER || undefined,
+    password: process.env.SMTP_PASSWORD || undefined,
+    from: process.env.MAIL_FROM ?? 'Selam Voyages <no-reply@localhost>',
+    notify: toList(process.env.ENQUIRY_NOTIFY_EMAILS),
+  },
+  uploads: {
+    dir: process.env.UPLOAD_DIR ?? 'uploads',
+    maxImageBytes: toInt(process.env.UPLOAD_MAX_IMAGE_MB, 12) * 1024 * 1024,
+    maxVideoBytes: toInt(process.env.UPLOAD_MAX_VIDEO_MB, 80) * 1024 * 1024,
   },
 });

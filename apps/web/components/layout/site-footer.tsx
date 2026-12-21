@@ -1,109 +1,163 @@
-import Link from 'next/link';
+import type { SiteSettings } from '@selam/content';
+import { Mail, MapPin, Phone } from 'lucide-react';
+import { getLocale, getTranslations } from 'next-intl/server';
+import { Link } from '@/i18n/navigation';
+import { LanguageSwitcher } from './language-switcher';
+import { Logo } from './logo';
+import { NewsletterForm } from './newsletter-form';
+import { Reveal } from '../motion/reveal';
 
-const COLUMNS = [
-  {
-    title: 'Explore',
-    links: [
-      { href: '/destinations', label: 'Destinations' },
-      { href: '/tours', label: 'Tours' },
-      { href: '/hotels', label: 'Hotels' },
-      { href: '/experiences', label: 'Experiences' },
-    ],
-  },
-  {
-    title: 'Plan',
-    links: [
-      { href: '/travel-guide', label: 'Travel guide' },
-      { href: '/visa-information', label: 'Visa information' },
-      { href: '/events', label: 'Festival calendar' },
-      { href: '/faq', label: 'FAQ' },
-    ],
-  },
-  {
-    title: 'Partners',
-    links: [
-      { href: '/vendor/apply', label: 'Become a partner' },
-      { href: '/vendor/dashboard', label: 'Partner login' },
-      { href: '/terms', label: 'Commission terms' },
-    ],
-  },
-  {
-    title: 'Company',
-    links: [
-      { href: '/about', label: 'About us' },
-      { href: '/contact', label: 'Contact' },
-      { href: '/privacy', label: 'Privacy' },
-      { href: '/refund-policy', label: 'Terms and refunds' },
-    ],
-  },
-];
+const SOCIAL_LABELS: Record<string, string> = {
+  instagram: 'Instagram',
+  facebook: 'Facebook',
+  x: 'X',
+  youtube: 'YouTube',
+  tiktok: 'TikTok',
+};
 
-export function SiteFooter() {
+export async function SiteFooter({
+  settings,
+  destinations,
+}: {
+  settings: SiteSettings;
+  destinations: Array<{ slug: string; name: string }>;
+}) {
+  const t = await getTranslations('footer');
+  const nav = await getTranslations('nav');
+  const locale = await getLocale();
+  const social = Object.entries(settings.social).filter(([, url]) => Boolean(url));
+
   return (
-    <footer className="bg-ink pt-16 pb-10 text-ivory">
-      <div className="container-page">
-        <div className="flex flex-wrap items-end justify-between gap-8 border-b border-white/10 pb-10">
-          <div className="max-w-md">
-            <h3 className="text-2xl">Where to go next, once a month</h3>
-            <p className="mt-2 text-sm text-ivory/70">
-              Seasonal routes, festival dates and new partner lodges.
-            </p>
-          </div>
-          <form className="flex flex-wrap items-end gap-2.5" action="/api/newsletter" method="post">
-            <div>
-              <label htmlFor="newsletter-email" className="label-eyebrow mb-1.5 block text-ivory/70">
-                EMAIL
-              </label>
-              <input
-                id="newsletter-email"
-                name="email"
-                type="email"
-                required
-                placeholder="you@example.com"
-                className="field w-72 max-w-full border-white/15 bg-white/5 text-ivory placeholder:text-ivory/40"
-              />
-            </div>
-            <button type="submit" className="btn-primary">
-              Subscribe
-            </button>
-          </form>
-        </div>
-
-        <div className="grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-5">
+    <footer className="relative overflow-hidden bg-ink text-ivory">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 end-[-10%] size-[36rem] rounded-full bg-forest/50 blur-3xl"
+      />
+      <div className="container-page relative">
+        <Reveal className="grid gap-10 border-b border-ivory/10 py-16 lg:grid-cols-[1.2fr_1fr] lg:items-end">
           <div>
-            <div className="mb-4 flex items-center gap-2.5">
-              <span className="inline-block size-3 rotate-45 bg-gold" />
-              <span className="font-[family-name:var(--font-display)] text-lg tracking-[0.14em]">
-                SELAM
-              </span>
-            </div>
-            <p className="text-sm leading-relaxed text-ivory/70">
-              Addis Ababa, Ethiopia
-              <br />
-              hello@selamvoyages.example
-            </p>
+            <h2 className="display-md max-w-xl">{t('newsletterTitle')}</h2>
+            <p className="mt-3 text-ivory/65">{t('newsletterBody')}</p>
           </div>
-          {COLUMNS.map((column) => (
-            <div key={column.title}>
-              <p className="mb-3 text-xs tracking-[0.16em] text-gold">{column.title.toUpperCase()}</p>
-              {column.links.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="block py-1.5 text-sm text-ivory/70 hover:text-gold"
-                >
-                  {link.label}
+          <NewsletterForm locale={locale} />
+        </Reveal>
+
+        <div className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.2fr]">
+          <div>
+            <Logo />
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-ivory/65">{t('description')}</p>
+            {social.length > 0 ? (
+              <div className="mt-6">
+                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-gold">{t('social')}</p>
+                <ul className="flex flex-wrap gap-2">
+                  {social.map(([network, url]) => (
+                    <li key={network}>
+                      <a
+                        href={url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-10 items-center rounded-full border border-ivory/20 px-4 text-sm hover:border-gold hover:text-gold"
+                      >
+                        {SOCIAL_LABELS[network] ?? network}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </div>
+
+          <FooterColumn
+            title={t('explore')}
+            links={[
+              { href: '/destinations', label: nav('destinations') },
+              { href: '/tours', label: nav('tours') },
+              { href: '/gallery', label: nav('gallery') },
+              { href: '/blog', label: nav('blog') },
+            ]}
+          />
+          <FooterColumn
+            title={nav('destinations')}
+            links={destinations.map((destination) => ({
+              href: `/destinations/${destination.slug}`,
+              label: destination.name,
+            }))}
+          />
+          <FooterColumn
+            title={t('services')}
+            links={[
+              { href: '/tours', label: nav('tours') },
+              { href: '/hotels', label: nav('hotels') },
+              { href: '/flights', label: nav('flights') },
+              { href: '/faq', label: nav('faq') },
+              { href: '/about', label: nav('about') },
+            ]}
+          />
+
+          <div>
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-gold">{t('contact')}</p>
+            <ul className="space-y-3 text-sm text-ivory/75">
+              {settings.address ? (
+                <li className="flex gap-2.5">
+                  <MapPin className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
+                  {settings.address}
+                </li>
+              ) : null}
+              {settings.contactEmail ? (
+                <li className="flex gap-2.5">
+                  <Mail className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
+                  <a href={`mailto:${settings.contactEmail}`} className="hover:text-gold">
+                    {settings.contactEmail}
+                  </a>
+                </li>
+              ) : null}
+              {settings.contactPhone ? (
+                <li className="flex gap-2.5">
+                  <Phone className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
+                  <a href={`tel:${settings.contactPhone.replace(/\s+/g, '')}`} dir="ltr" className="hover:text-gold">
+                    {settings.contactPhone}
+                  </a>
+                </li>
+              ) : null}
+              <li>
+                <Link href="/contact" className="link-underline text-ivory">
+                  {nav('contact')}
                 </Link>
-              ))}
-            </div>
-          ))}
+              </li>
+            </ul>
+          </div>
         </div>
 
-        <p className="border-t border-white/10 pt-7 text-xs text-ivory/50">
-          © {new Date().getFullYear()} Selam Voyages. Prices shown in USD, charged in ETB where
-          required.
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-ivory/10 py-7 text-xs text-ivory/55">
+          <p>{t('rights', { year: new Date().getFullYear() })}</p>
+          <div className="flex flex-wrap items-center gap-5">
+            <Link href="/privacy" className="hover:text-gold">
+              {t('privacy')}
+            </Link>
+            <Link href="/terms" className="hover:text-gold">
+              {t('terms')}
+            </Link>
+            <LanguageSwitcher tone="light" />
+          </div>
+        </div>
       </div>
     </footer>
+  );
+}
+
+function FooterColumn({ title, links }: { title: string; links: Array<{ href: string; label: string }> }) {
+  return (
+    <div>
+      <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-gold">{title}</p>
+      <ul className="space-y-2.5">
+        {links.map((link) => (
+          <li key={link.href}>
+            <Link href={link.href} className="link-underline text-sm text-ivory/75 hover:text-ivory">
+              {link.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

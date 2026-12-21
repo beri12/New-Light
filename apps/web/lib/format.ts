@@ -1,36 +1,44 @@
-const MONTHS = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December',
-];
+import { LOCALE_META, type AppLocale } from '@selam/content/locales';
 
-/** Money comes from the API as a decimal string, so it is never parsed to a float for display. */
-export function formatMoney(amount: string | number, currency = 'USD'): string {
+/**
+ * Number and date formatting per language. Amharic and Afaan Oromo use
+ * Western digits in everyday travel use, and Intl falls back sensibly where a
+ * runtime lacks full data for a locale.
+ */
+export function intlLocale(locale: string): string {
+  return LOCALE_META[locale as AppLocale]?.intl ?? 'en-GB';
+}
+
+/** Money comes as a decimal string and is never parsed to a float for arithmetic. */
+export function formatMoney(amount: string | number, currency = 'USD', locale = 'en'): string {
   const value = typeof amount === 'number' ? amount : Number.parseFloat(amount);
   if (Number.isNaN(value)) return `${currency} ${amount}`;
-  return new Intl.NumberFormat('en-US', {
+  return new Intl.NumberFormat(intlLocale(locale), {
     style: 'currency',
     currency,
     maximumFractionDigits: value % 1 === 0 ? 0 : 2,
+    numberingSystem: 'latn',
   }).format(value);
 }
 
-export function formatDate(value: string | Date): string {
+export function formatNumber(value: number, locale = 'en'): string {
+  return new Intl.NumberFormat(intlLocale(locale), { numberingSystem: 'latn' }).format(value);
+}
+
+export function formatDate(value: string | Date, locale = 'en', style: 'short' | 'long' = 'long'): string {
   const date = typeof value === 'string' ? new Date(value) : value;
-  return new Intl.DateTimeFormat('en-GB', {
+  return new Intl.DateTimeFormat(intlLocale(locale), {
     day: 'numeric',
-    month: 'short',
+    month: style === 'long' ? 'long' : 'short',
     year: 'numeric',
+    numberingSystem: 'latn',
+    timeZone: 'Africa/Addis_Ababa',
   }).format(date);
 }
 
-export function formatDateRange(start: string | Date, end?: string | Date | null): string {
-  if (!end) return formatDate(start);
-  return `${formatDate(start)} to ${formatDate(end)}`;
-}
-
-export function seasonLabel(from: number | null, to: number | null): string {
-  if (!from || !to) return 'Year round';
-  return `${MONTHS[from - 1].slice(0, 3)} to ${MONTHS[to - 1].slice(0, 3)}`;
+export function formatDateRange(start: string | Date, end?: string | Date | null, locale = 'en'): string {
+  if (!end) return formatDate(start, locale, 'short');
+  return `${formatDate(start, locale, 'short')} – ${formatDate(end, locale, 'short')}`;
 }
 
 export function titleCase(value: string): string {
