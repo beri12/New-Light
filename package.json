@@ -1,0 +1,34 @@
+{
+  "name": "travel-platform",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Selam Voyages - premium travel agency and tourism booking platform",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "concurrently -n api,web -c green,yellow \"npm run dev -w @selam/api\" \"npm run dev -w @selam/web\"",
+    "build": "npm run build -w @selam/shared-types && npm run build -w @selam/api && npm run build -w @selam/web",
+    "lint": "eslint .",
+    "test": "npm run test --workspaces --if-present",
+    "test:e2e": "npm run test:e2e -w @selam/web",
+    "db:generate": "npm run prisma:generate -w @selam/api",
+    "db:migrate": "npm run prisma:migrate -w @selam/api",
+    "db:seed": "npm run prisma:seed -w @selam/api",
+    "db:reset": "npm run prisma:reset -w @selam/api",
+    "docker:up": "docker compose -f infrastructure/docker/docker-compose.yml up -d",
+    "docker:down": "docker compose -f infrastructure/docker/docker-compose.yml down",
+    "typecheck": "npm run typecheck -w @selam/api && npm run typecheck -w @selam/web"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "concurrently": "^9.1.0",
+    "eslint": "^10.17.0",
+    "prettier": "^3.4.2",
+    "typescript-eslint": "^8.76.0"
+  }
+}
