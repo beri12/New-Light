@@ -2,7 +2,7 @@
   "name": "@selam/web",
   "version": "0.1.0",
   "private": true,
-  "description": "Selam Voyages web front end (Next.js App Router)",
+  "description": "New Light Tour and Travel web front end (Next.js App Router)",
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "next build",

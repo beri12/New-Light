@@ -64,7 +64,7 @@ export class ChapaAdapter implements PaymentAdapter {
         tx_ref: txRef,
         callback_url: request.returnUrl,
         return_url: request.returnUrl,
-        customization: { title: 'Selam Voyages', description: request.description },
+        customization: { title: 'New Light Tour and Travel', description: request.description },
       }),
     });
 

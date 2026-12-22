@@ -49,7 +49,7 @@ export default function SettingsPage() {
     }
   }
 
-  const test = whatsappLink(value.whatsappNumber, 'Test message from the Selam Voyages dashboard');
+  const test = whatsappLink(value.whatsappNumber, 'Test message from the New Light Tour and Travel dashboard');
 
   return (
     <>

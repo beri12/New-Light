@@ -98,7 +98,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
         <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col bg-ink text-ivory lg:flex">
           <Link href="/admin" className="flex items-center gap-3 px-6 py-6">
             <svg viewBox="0 0 64 64" className="size-8" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#174d35" /><path d="M12 44 L26 24 L34 34 L40 27 L52 44 Z" fill="#d7a84b" /></svg>
-            <span className="font-display text-lg">Selam admin</span>
+            <span className="font-display text-lg">New Light admin</span>
           </Link>
           <nav aria-label="Dashboard" className="flex-1 overflow-y-auto px-3">
             {items.map((item) => {

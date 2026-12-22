@@ -1,7 +1,7 @@
 {
   "meta": {
-    "siteName": "Selam Voyages",
-    "title": "Selam Voyages · Voyages à travers l’Éthiopie",
+    "siteName": "New Light Tour and Travel",
+    "title": "New Light Tour and Travel · Voyages à travers l’Éthiopie",
     "description": "Des voyages cinématographiques à travers l’Éthiopie : églises taillées dans le roc, hautes montagnes, royaumes anciens et cultures vivantes, organisés par des spécialistes locaux.",
     "keywords": "circuits Éthiopie, Lalibela, montagnes du Simien, Danakil, vallée de l’Omo, agence de voyage Éthiopie"
   },
@@ -291,7 +291,7 @@
     "message": "Demandes particulières",
     "messagePlaceholder": "Régime alimentaire, accessibilité, centres d’intérêt, célébrations…",
     "tour": "Voyage choisi",
-    "consent": "J’accepte que Selam Voyages me contacte au sujet de cette demande.",
+    "consent": "J’accepte que New Light Tour and Travel me contacte au sujet de cette demande.",
     "privacyNote": "Nous utilisons vos coordonnées uniquement pour répondre à cette demande.",
     "submit": "Envoyer la demande",
     "sending": "Envoi en cours…",
@@ -399,10 +399,10 @@
   },
   "about": {
     "metaTitle": "À propos",
-    "metaDescription": "Selam Voyages est une équipe de guides et de conseillers voyage éthiopiens qui conçoit des voyages responsables à travers le pays.",
+    "metaDescription": "New Light Tour and Travel est une équipe de guides et de conseillers voyage éthiopiens qui conçoit des voyages responsables à travers le pays.",
     "eyebrow": "À propos",
     "title": "Nous sommes éthiopiens, et nous concevons les voyages que nous aimerions faire nous-mêmes",
-    "intro": "Selam signifie paix, et c’est aussi notre façon de dire bonjour. C’est ce que nous espérons que vous ressentirez, du premier message au dernier au revoir.",
+    "intro": "New Light, c’est la première lumière sur les hauts plateaux, quand la brume se lève et que le pays se dévoile. Nous voulons que chaque voyage avec nous ait ce goût-là, du premier message au dernier au revoir.",
     "missionTitle": "Notre mission",
     "missionBody": "Partager la richesse de l’Éthiopie avec soin : des voyages sans hâte, guidés par des habitants des lieux visités, qui laissent quelque chose de bon derrière eux.",
     "visionTitle": "Notre vision",
@@ -429,7 +429,7 @@
   },
   "contact": {
     "metaTitle": "Nous contacter",
-    "metaDescription": "Contactez Selam Voyages pour préparer votre voyage en Éthiopie.",
+    "metaDescription": "Contactez New Light Tour and Travel pour préparer votre voyage en Éthiopie.",
     "eyebrow": "Contact",
     "title": "Préparons-le ensemble",
     "intro": "Posez-nous toutes vos questions : un itinéraire, la date d’une fête ou un voyage conçu de A à Z.",
@@ -485,15 +485,15 @@
     "newsletterError": "Nous n’avons pas pu vous abonner pour le moment. Veuillez réessayer.",
     "privacy": "Politique de confidentialité",
     "terms": "Conditions générales",
-    "rights": "© {year} Selam Voyages. Tous droits réservés.",
+    "rights": "© {year} New Light Tour and Travel. Tous droits réservés.",
     "social": "Suivez-nous"
   },
   "whatsapp": {
     "tooltip": "Discutez avec nous sur WhatsApp",
-    "general": "Bonjour Selam Voyages, j’aimerais de l’aide pour préparer un voyage en Éthiopie.",
-    "tour": "Bonjour Selam Voyages, le voyage « {tour} » m’intéresse. Pouvez-vous m’en dire plus ?",
-    "destination": "Bonjour Selam Voyages, j’aimerais visiter {destination}. Pouvez-vous m’aider à l’organiser ?",
-    "reference": "Bonjour Selam Voyages, la référence de ma demande est {reference}."
+    "general": "Bonjour New Light Tour and Travel, j’aimerais de l’aide pour préparer un voyage en Éthiopie.",
+    "tour": "Bonjour New Light Tour and Travel, le voyage « {tour} » m’intéresse. Pouvez-vous m’en dire plus ?",
+    "destination": "Bonjour New Light Tour and Travel, j’aimerais visiter {destination}. Pouvez-vous m’aider à l’organiser ?",
+    "reference": "Bonjour New Light Tour and Travel, la référence de ma demande est {reference}."
   },
   "legal": {
     "privacyTitle": "Politique de confidentialité",

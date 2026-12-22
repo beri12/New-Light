@@ -64,7 +64,7 @@ export default async function PostPage({ params }: Props) {
               inLanguage: locale,
               image: post.image ? `${SITE_URL}${post.image}` : undefined,
               mainEntityOfPage: url,
-              publisher: { '@type': 'Organization', name: 'Selam Voyages' },
+              publisher: { '@type': 'Organization', name: 'New Light Tour and Travel' },
             },
             breadcrumbJsonLd([
               { name: nav('home'), url: `/${locale}` },

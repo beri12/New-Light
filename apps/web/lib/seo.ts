@@ -39,7 +39,7 @@ export function organizationJsonLd(locale: AppLocale, settings: SiteSettings) {
   return {
     '@context': 'https://schema.org',
     '@type': 'TravelAgency',
-    name: 'Selam Voyages',
+    name: 'New Light Tour and Travel',
     url: `${SITE_URL}/${locale}`,
     logo: `${SITE_URL}/icon.svg`,
     image: `${SITE_URL}/media/og-default.jpg`,

@@ -71,7 +71,7 @@ export default function EnquiryDetail() {
 
   if (error && !row) return <ErrorNote>{error}</ErrorNote>;
   if (!row) return <Loading />;
-  const wa = row.phone ? whatsappLink(row.phone, `Hello ${row.fullName}, this is Selam Voyages about your enquiry ${row.reference}.`) : null;
+  const wa = row.phone ? whatsappLink(row.phone, `Hello ${row.fullName}, this is New Light Tour and Travel about your enquiry ${row.reference}.`) : null;
   const facts: Array<[string, unknown]> = [
     ['Type', row.kind.toLowerCase()],
     ['Journey', row.tour ? row.tour.title : null],

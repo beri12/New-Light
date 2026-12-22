@@ -1,4 +1,4 @@
-# Run and test Selam Voyages on your computer
+# Run and test New Light Tour and Travel on your computer
 
 Needs **Node.js 22+**, **npm 10+** and **PostgreSQL 16+** (installed locally, or Docker).
 Database name `NewTravel`, user `selam`.

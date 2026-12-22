@@ -127,7 +127,7 @@ export default (): AppConfig => ({
     secure: process.env.SMTP_SECURE === 'true',
     user: process.env.SMTP_USER || undefined,
     password: process.env.SMTP_PASSWORD || undefined,
-    from: process.env.MAIL_FROM ?? 'Selam Voyages <no-reply@localhost>',
+    from: process.env.MAIL_FROM ?? 'New Light Tour and Travel <no-reply@localhost>',
     notify: toList(process.env.ENQUIRY_NOTIFY_EMAILS),
   },
   uploads: {
