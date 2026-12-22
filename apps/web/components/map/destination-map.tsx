@@ -9,6 +9,9 @@ import { Link } from '@/i18n/navigation';
 import { ETHIOPIA_PATH, MAP_HEIGHT, MAP_WIDTH, NEIGHBOURS_PATH, project } from '@/lib/geo';
 import { Img } from '../ui/img';
 
+/** Space above the country so the filter controls never cover Tigray. */
+const MAP_HEADROOM = 84;
+
 type MapDestination = Pick<
   DestinationView,
   'slug' | 'name' | 'region' | 'summary' | 'image' | 'latitude' | 'longitude' | 'categories' | 'recommendedDays'
@@ -163,7 +166,7 @@ export function DestinationMap({
 
         <svg
           ref={svgRef}
-          viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
+          viewBox={`0 ${-MAP_HEADROOM} ${MAP_WIDTH} ${MAP_HEIGHT + MAP_HEADROOM}`}
           role="group"
           aria-label={t('label')}
           className={`block h-auto w-full touch-none select-none ${zoom > 1 ? 'cursor-grab active:cursor-grabbing' : ''}`}
@@ -200,7 +203,7 @@ export function DestinationMap({
               <circle cx="2" cy="2" r="1.1" fill="#f7f4ec" opacity="0.18" />
             </pattern>
           </defs>
-          <rect width={MAP_WIDTH} height={MAP_HEIGHT} fill="url(#map-glow)" />
+          <rect y={-MAP_HEADROOM} width={MAP_WIDTH} height={MAP_HEIGHT + MAP_HEADROOM} fill="url(#map-glow)" />
           <g
             style={{
               transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,

@@ -82,3 +82,12 @@ export function fontClassesFor(locale: AppLocale): { className: string; style: R
       };
   }
 }
+
+/** The admin edits every language side by side, so it loads every script. */
+export const adminFonts = {
+  className: `${inter.variable} ${fraunces.variable} ${ethiopic.variable} ${arabic.variable}`,
+  style: {
+    '--font-display-script': 'var(--font-fraunces)',
+    '--font-body-script': 'var(--font-inter), var(--font-ethiopic), var(--font-arabic)',
+  } as Record<string, string>,
+};

@@ -19,10 +19,12 @@ export function PostCard({ post, large = false }: { post: PostView; large?: bool
       />
       <div className="mt-5 flex flex-wrap items-center gap-3 text-xs font-medium uppercase tracking-[0.12em] text-muted">
         <span className="text-gold-ink">{tc(post.category as 'culture')}</span>
-        <span aria-hidden="true">·</span>
-        <time dateTime={post.publishedAt}>{formatDate(post.publishedAt, locale)}</time>
-        <span aria-hidden="true">·</span>
-        <span className="inline-flex items-center gap-1">
+        <span className="whitespace-nowrap">
+          <span aria-hidden="true" className="me-3">·</span>
+          <time dateTime={post.publishedAt}>{formatDate(post.publishedAt, locale)}</time>
+        </span>
+        <span className="inline-flex items-center gap-1 whitespace-nowrap">
+          <span aria-hidden="true" className="me-2">·</span>
           <Clock className="size-3.5" aria-hidden="true" />
           {t('minRead', { count: post.readingMinutes })}
         </span>

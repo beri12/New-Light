@@ -25,7 +25,7 @@ export function Img({
       <div
         role="img"
         aria-label={alt}
-        className={`relative overflow-hidden bg-gradient-to-br from-forest via-ink to-[#1d3b2d] ${className}`}
+        className={`${/(^|\s)(absolute|fixed|sticky)(\s|$)/.test(className) ? '' : 'relative '}overflow-hidden bg-gradient-to-br from-forest via-ink to-[#1d3b2d] ${className}`}
       >
         <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMax slice" className="absolute inset-0 h-full w-full" aria-hidden="true">
           <circle cx="300" cy="80" r="34" fill="#d7a84b" opacity="0.55" />
@@ -35,8 +35,11 @@ export function Img({
       </div>
     );
   }
+  // Only add `relative` when the caller has not positioned the wrapper itself,
+  // otherwise it would override `absolute inset-0` and collapse the box.
+  const positioned = /(^|\s)(absolute|fixed|sticky)(\s|$)/.test(className);
   return (
-    <div className={`relative overflow-hidden ${className}`}>
+    <div className={`${positioned ? '' : 'relative '}overflow-hidden ${className}`}>
       <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className={`object-cover ${imgClassName}`} />
     </div>
   );
