@@ -28,9 +28,8 @@ Tests need the Prisma client generated first: `npm run db:generate`.
 - `hreflang` alternates and canonical URL
 - A Spanish tour enquiry: validation messages, stored with a reference, success screen
 
-**Known gap:** the two suites below do not currently run. NestJS 12 is published as ES modules and
-`@nestjs/common` uses `import.meta`, which this CommonJS Jest setup cannot load. Moving the API's
-tests to Jest's ESM mode (or Vitest) brings them back; the test code itself needs no change.
+The API tests run on Vitest: NestJS 12 is published as ES modules, which Jest's CommonJS runtime
+cannot load. `jest.fn` in the specs maps to `vi.fn` through `src/test-setup.ts`.
 
 `apps/api/src/coupons/coupons.service.spec.ts`
 

@@ -252,12 +252,9 @@ Open, in the order worth doing them:
 
 1. Native-speaker review of the Amharic and Afaan Oromoo text, then Arabic, Spanish and French.
 2. Real photography and film to replace the placeholders.
-3. Two API unit suites (`coupons.service.spec.ts`, `payments.service.spec.ts`) do not run: NestJS 12
-   ships as ES modules, which this Jest setup cannot load (`import.meta` in `@nestjs/common`). The
-   other suites pass. The fix is to move the API's tests to Jest's ESM mode or to Vitest.
-4. The booking platform's checkout is not linked from the new site yet: journeys are booked by
+3. The booking platform's checkout is not linked from the new site yet: journeys are booked by
    enquiry and confirmed by staff.
-5. Invoice and voucher PDFs, SMS, the BullMQ worker process and the partner dashboard front end.
+4. Invoice and voucher PDFs, SMS, the BullMQ worker process and the partner dashboard front end.
 
 ## Documentation
 
