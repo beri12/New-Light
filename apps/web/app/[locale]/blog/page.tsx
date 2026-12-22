@@ -24,7 +24,7 @@ export default async function BlogPage({ params }: Props) {
         eyebrow={t('eyebrow')}
         title={t('title')}
         intro={t('intro')}
-        image="/media/highland-village.webp"
+        image="/media/omo-valley-travellers.webp"
         crumbs={[{ href: '/', label: nav('home') }, { label: nav('blog') }]}
         compact
       />

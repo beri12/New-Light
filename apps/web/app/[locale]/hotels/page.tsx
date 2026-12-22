@@ -30,7 +30,7 @@ export default async function HotelsPage({ params }: Props) {
         eyebrow={t('eyebrow')}
         title={t('title')}
         intro={t('intro')}
-        image="/media/highland-village.webp"
+        image="/media/gondar.webp"
         crumbs={[{ href: '/', label: nav('home') }, { label: nav('hotels') }]}
         compact
       />
