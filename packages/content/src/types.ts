@@ -159,6 +159,8 @@ export interface GalleryEntry {
   posterUrl?: string;
   width: number;
   height: number;
+  /** Photographer or source, and licence: shown with the image. */
+  credit?: string;
 }
 
 export interface FaqEntry {
@@ -328,6 +330,7 @@ export interface GalleryView {
   alt: string;
   width: number | null;
   height: number | null;
+  credit: string | null;
 }
 
 export interface TestimonialView {

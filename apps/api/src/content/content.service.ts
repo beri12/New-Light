@@ -258,6 +258,7 @@ export class ContentService {
         alt: str(text.alt),
         width: row.width,
         height: row.height,
+        credit: row.credit,
       };
     });
   }

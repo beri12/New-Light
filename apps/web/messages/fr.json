@@ -41,7 +41,7 @@
     "pause": "Mettre en pause le film d’arrière-plan",
     "play": "Lire le film d’arrière-plan",
     "nowShowing": "À l’écran",
-    "nowShowingPlace": "Montagnes du Simien, Amhara"
+    "nowShowingPlace": "Écotourisme à Ilkee, Oromia"
   },
   "search": {
     "label": "Trouvez votre aventure",
@@ -95,7 +95,10 @@
     "testimonialsTitle": "Avec leurs propres mots",
     "ctaTitle": "Votre voyage en Éthiopie commence par une conversation",
     "ctaBody": "Dites-nous quand vous souhaitez partir et ce que vous rêvez de voir. Un spécialiste vous répond sous un jour ouvré.",
-    "ctaButton": "Commencer à planifier"
+    "ctaButton": "Commencer à planifier",
+    "momentsEyebrow": "Sur la route",
+    "momentsTitle": "Instants des lieux que nous visitons",
+    "momentsBody": "De vraies journées avec nos voyageurs en Oromia : belvédères des hauts plateaux, perlage et accueil dans les villages, routes sinueuses en forêt et faune au bord du chemin."
   },
   "categories": {
     "destination": {

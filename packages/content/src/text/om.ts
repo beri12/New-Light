@@ -480,6 +480,12 @@ export const om: SiteText = {
     'bale-mountains': { title: 'Diriiraa Sanatii', alt: 'Lobeeliyaa guddaa dirree badda ol ka\u2019aa irratti' },
     'highland-village': { title: 'Ganda baddaa ba\u2019a aduu irratti', alt: 'Manneen geengoo citaan ijaaraman lafa qonnaa sadarkaa qabu gidduu hurrii keessatti' },
     'rift-valley': { title: 'Filaamingoo Sulula Rifti keessatti', alt: 'Simbirroota Filaamingoo qarqara haroo muka laaftoo qabu irratti' },
-    'highlands-film': { title: 'Itoophiyaa sochii keessatti', alt: 'Fiilmii gabaabaa lafa Itoophiyaa agarsiisu' },
+    'highlands-film': { title: 'Bakka turizimii naannoo Ilkee, Oromiyaa', alt: 'Fiilmii gabaabaa buna funaanuu fi gogsuu bakka turizimii naannoo Ilkee agarsiisu' },
+    'oromo-cultural-dress': { title: 'Uffata aadaa Oromoo', alt: 'Garee uffata jirbii adii Oromoo, qarqara diimaa fi gurraacha hodhame qabu uffatan, sadarkaa gamoo tokkoo irratti' },
+    'highland-viewpoint': { title: 'Sulula baddaa irraa ol', alt: 'Imaltuun kophee mataa aduu qabdu qarqara marga qabu irra teessee sulula magariisaa gadi fagoo ilaalti' },
+    'oromia-beadwork': { title: 'Faaya callee fi simannaa Oromiyaa keessatti', alt: 'Dubartii umuriin deemte faaya callee uffatte, daawwattuu seeqxuu faaya walfakkaatu uffatte cinaa' },
+    'oromia-winding-road': { title: 'Karaa jallachaa Oromiyaa keessa', alt: 'Karaa tulluu bosonaa naanna’u kan olii ilaalame, konkolaataa lama goommaa irratti' },
+    'oromia-olive-baboon': { title: 'Jaldeessa karaa irratti', alt: 'Jaldeessa karaa asfaaltii qarqara bosonaa jiru ce’aa jiru' },
+    'oromia-farmland-aerial': { title: 'Lafa muduraa olii ilaalame', alt: 'Tarree mukkeen magariisaa sirnaan dhaabaman, karaa biyyoo diimaatiin qoqqoodaman, olii ilaalaman' },
   },
 };

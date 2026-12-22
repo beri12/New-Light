@@ -480,6 +480,12 @@ export const fr: SiteText = {
     'bale-mountains': { title: 'Le plateau de Sanetti', alt: 'Des lobélies géantes sur une lande d’altitude' },
     'highland-village': { title: 'Un village des hauts plateaux au lever du soleil', alt: 'Des maisons rondes au toit de chaume parmi des champs en terrasses dans la brume' },
     'rift-valley': { title: 'Flamants dans la vallée du Rift', alt: 'Des flamants sur la rive d’un lac bordé d’acacias' },
-    'highlands-film': { title: 'L’Éthiopie en mouvement', alt: 'Un court film sur les paysages éthiopiens' },
+    'highlands-film': { title: 'Site écotouristique d’Ilkee, Oromia', alt: 'Court film sur la cueillette et le séchage du café au site écotouristique d’Ilkee' },
+    'oromo-cultural-dress': { title: 'Tenue traditionnelle oromo', alt: 'Un groupe en tenue oromo de coton blanc aux bordures tissées rouges et noires, sur les marches d’un bâtiment' },
+    'highland-viewpoint': { title: 'Au-dessus des vallées des hauts plateaux', alt: 'Une voyageuse au chapeau de soleil, assise au bord d’une crête herbeuse, face à des vallées vertes et escarpées' },
+    'oromia-beadwork': { title: 'Perlage et accueil en Oromia', alt: 'Une femme âgée au collier de perles et à la cape de cauris, à côté d’une visiteuse souriante vêtue de même' },
+    'oromia-winding-road': { title: 'Une route sinueuse en Oromia', alt: 'Vue aérienne d’une route qui contourne une colline boisée, deux voitures dans le virage' },
+    'oromia-olive-baboon': { title: 'Babouin olive sur la route', alt: 'Un babouin olive traversant une route goudronnée en bordure de brousse' },
+    'oromia-farmland-aerial': { title: 'Vergers vus du ciel', alt: 'Vue aérienne de rangées régulières d’arbres verts séparées par des pistes de terre rouge' },
   },
 };

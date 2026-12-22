@@ -349,9 +349,9 @@ export function SiteHeader({ menu }: { menu: MenuData }) {
                 </motion.div>
               ))}
             </nav>
-            <div className="container-page flex flex-wrap items-center justify-between gap-4 pb-10">
-              <LanguageSwitcher tone="light" align="start" />
-              <Link href="/contact" className="btn btn-gold">
+            <div className="container-page space-y-5 pb-10">
+              <LanguageSwitcher variant="inline" />
+              <Link href="/contact" className="btn btn-gold w-full justify-center">
                 {t('bookNow')}
               </Link>
             </div>

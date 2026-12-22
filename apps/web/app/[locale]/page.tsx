@@ -11,6 +11,7 @@ import { SearchPanel } from '@/components/home/search-panel';
 import { StoryBand } from '@/components/home/story-band';
 import { Testimonials } from '@/components/home/testimonials';
 import { TravelStyles } from '@/components/home/travel-styles';
+import { VisitingMoments } from '@/components/home/visiting-moments';
 import { DestinationMap } from '@/components/map/destination-map';
 import { Magnetic } from '@/components/motion/magnetic';
 import { Reveal, Stagger, StaggerItem } from '@/components/motion/reveal';
@@ -78,6 +79,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: A
         }
       />
 
+      <VisitingMoments
+        items={['oromia-winding-road', 'highland-viewpoint', 'oromia-beadwork', 'oromo-cultural-dress', 'oromia-farmland-aerial', 'oromia-olive-baboon']
+          .map((id) => gallery.find((item) => item.id === id))
+          .filter((item): item is (typeof gallery)[number] => Boolean(item))}
+      />
+
       {/* Signature journeys */}
       <section className="bg-white py-28 sm:py-36">
         <div className="container-page">
@@ -130,7 +137,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: A
         </div>
       </section>
 
-      <StoryBand images={[galleryImage('guides-highlands'), galleryImage('highland-village'), galleryImage('timkat')]} />
+      <StoryBand images={[galleryImage('highland-viewpoint') ?? galleryImage('guides-highlands'), galleryImage('highland-village'), galleryImage('timkat')]} />
 
       {/* Gallery strip */}
       <section className="overflow-hidden bg-ivory py-28 sm:py-32">

@@ -41,7 +41,7 @@
     "pause": "Fiilmii duubaa dhaabi",
     "play": "Fiilmii duubaa taphachiisi",
     "nowShowing": "Amma kan agarsiifamu",
-    "nowShowingPlace": "Gaarota Simeen, Amaaraa"
+    "nowShowingPlace": "Bakka turizimii naannoo Ilkee, Oromiyaa"
   },
   "search": {
     "label": "Jabdummaa keessan argadhaa",
@@ -95,7 +95,10 @@
     "testimonialsTitle": "Jecha isaaniitiin",
     "ctaTitle": "Imalli keessan Itoophiyaa marii tokkoon jalqaba",
     "ctaBody": "Yoom imaluu akka barbaaddanii fi maal arguuf akka hawwitan nutti himaa. Ogeessi guyyaa hojii tokko keessatti deebii kenna.",
-    "ctaButton": "Karoorfachuu jalqabaa"
+    "ctaButton": "Karoorfachuu jalqabaa",
+    "momentsEyebrow": "Karaa irratti",
+    "momentsTitle": "Yeroo bakkeewwan daawwannu irraa",
+    "momentsBody": "Guyyoota dhugaa imaltoota keenya waliin Oromiyaa keessatti: bakka ilaalcha baddaa, faaya callee fi simannaa ganda keessaa, karaa jallachaa bosona keessaa fi bineensota qarqara karaa."
   },
   "categories": {
     "destination": {

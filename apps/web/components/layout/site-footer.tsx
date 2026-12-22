@@ -138,7 +138,7 @@ export async function SiteFooter({
             <Link href="/terms" className="hover:text-gold">
               {t('terms')}
             </Link>
-            <LanguageSwitcher tone="light" />
+            <LanguageSwitcher tone="light" placement="up" />
           </div>
         </div>
       </div>

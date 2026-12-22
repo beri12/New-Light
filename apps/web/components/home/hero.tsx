@@ -35,6 +35,8 @@ export function Hero({ videoUrl, mobileVideoUrl, posterUrl }: HeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [source, setSource] = useState<string | null>(null);
+  // Wide screens show the portrait film in a frame; narrower ones fill the screen with it.
+  const [framed, setFramed] = useState(false);
   const [playing, setPlaying] = useState(true);
 
   // Pick the right film for this device and connection, after hydration.
@@ -45,6 +47,14 @@ export function Hero({ videoUrl, mobileVideoUrl, posterUrl }: HeroProps) {
     const small = window.matchMedia('(max-width: 767px)').matches;
     setSource(small ? mobileVideoUrl ?? videoUrl : videoUrl);
   }, [reduced, videoUrl, mobileVideoUrl]);
+
+  useEffect(() => {
+    const wide = window.matchMedia('(min-width: 1024px)');
+    const update = () => setFramed(wide.matches);
+    update();
+    wide.addEventListener('change', update);
+    return () => wide.removeEventListener('change', update);
+  }, []);
 
   // Pause the film when the hero is off screen, to save battery.
   useEffect(() => {
@@ -88,6 +98,21 @@ export function Hero({ videoUrl, mobileVideoUrl, posterUrl }: HeroProps) {
   const nearX = useTransform(sx, (value) => value * 26);
   const nearY = useTransform(sy, (value) => value * 18);
 
+  const film = (className: string) => (
+    <video
+      ref={videoRef}
+      className={className}
+      src={source ?? undefined}
+      poster={posterUrl ?? undefined}
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      aria-hidden="true"
+    />
+  );
+
   return (
     <section
       ref={sectionRef}
@@ -100,26 +125,44 @@ export function Hero({ videoUrl, mobileVideoUrl, posterUrl }: HeroProps) {
     >
       <motion.div className="absolute inset-0 -z-20" style={{ scale: mediaScale, y: mediaY, x: farX }}>
         {posterUrl ? (
-          <Image src={posterUrl} alt="" fill priority sizes="100vw" className="object-cover" />
-        ) : null}
-        {source ? (
-          <video
-            ref={videoRef}
-            className="absolute inset-0 h-full w-full object-cover"
-            src={source}
-            poster={posterUrl ?? undefined}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-hidden="true"
+          <Image
+            src={posterUrl}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover lg:scale-110 lg:blur-2xl lg:brightness-75"
           />
         ) : null}
+        {source && !framed ? film('absolute inset-0 h-full w-full object-cover') : null}
       </motion.div>
 
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_30%_60%,rgba(11,43,32,0.25),rgba(11,43,32,0.8))]" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/60 via-transparent to-ink" />
+
+      {/* Wide screens: the film in a tall frame beside the headline */}
+      {framed ? (
+        <motion.div
+          className="absolute end-[clamp(1.25rem,5vw,4rem)] top-28 bottom-24 z-0 aspect-[9/16] overflow-hidden rounded-[2rem] border border-ivory/20 shadow-2xl shadow-ink/60"
+          initial={reduced ? false : { opacity: 0, y: 60, clipPath: 'inset(20% 0% 20% 0% round 2rem)' }}
+          animate={{ opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0% round 2rem)' }}
+          transition={{ duration: 1.4, ease: EASE, delay: 0.5 }}
+          style={{ x: nearX }}
+        >
+          {posterUrl ? <Image src={posterUrl} alt="" fill priority sizes="30vw" className="object-cover" /> : null}
+          {source ? film('absolute inset-0 h-full w-full object-cover') : null}
+          <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/80 to-transparent" />
+          <span className="absolute inset-x-5 bottom-5 flex items-center gap-3">
+            <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-gold text-ink">
+              <MapPin className="size-4" aria-hidden="true" />
+            </span>
+            <span>
+              <span className="block text-[0.65rem] uppercase tracking-[0.18em] text-ivory/65">{t('nowShowing')}</span>
+              <span className="block text-sm font-medium">{t('nowShowingPlace')}</span>
+            </span>
+          </span>
+        </motion.div>
+      ) : null}
 
       {/* Decorative drawn line, a route across the hero */}
       <motion.svg
@@ -141,7 +184,7 @@ export function Hero({ videoUrl, mobileVideoUrl, posterUrl }: HeroProps) {
         />
       </motion.svg>
 
-      <motion.div className="container-page relative w-full pb-28 pt-40 sm:pb-36" style={{ y: copyY, opacity: copyOpacity }}>
+      <motion.div className="container-page relative w-full pb-28 pt-40 sm:pb-36 lg:pe-[calc((100svh-13rem)*0.5625+clamp(1.25rem,5vw,4rem)+2.5rem)]" style={{ y: copyY, opacity: copyOpacity }}>
         <motion.p
           className="eyebrow text-gold"
           initial={reduced ? false : { opacity: 0, y: 16 }}
@@ -183,23 +226,6 @@ export function Hero({ videoUrl, mobileVideoUrl, posterUrl }: HeroProps) {
             </motion.div>
           ))}
         </motion.div>
-      </motion.div>
-
-      {/* Floating "now showing" label */}
-      <motion.div
-        className="glass-dark absolute end-[clamp(1.25rem,4vw,2.5rem)] top-[30%] hidden items-center gap-3 rounded-2xl px-4 py-3 lg:flex"
-        initial={reduced ? false : { opacity: 0, x: 30 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 1, ease: EASE, delay: 1.8 }}
-        style={{ x: nearX, y: nearY }}
-      >
-        <span className="inline-flex size-9 items-center justify-center rounded-full bg-gold text-ink">
-          <MapPin className="size-4" aria-hidden="true" />
-        </span>
-        <span>
-          <span className="block text-[0.65rem] uppercase tracking-[0.18em] text-ivory/65">{t('nowShowing')}</span>
-          <span className="block text-sm font-medium">{t('nowShowingPlace')}</span>
-        </span>
       </motion.div>
 
       {/* Controls and scroll cue */}

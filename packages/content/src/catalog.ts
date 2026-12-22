@@ -433,14 +433,21 @@ export const GALLERY = [
   photo('bale-mountains', 'NATURE'),
   photo('highland-village', 'CULTURE'),
   photo('rift-valley', 'WILDLIFE'),
+  { ...photo('oromo-cultural-dress', 'CULTURE'), width: 1280, height: 1155 },
+  { ...photo('highland-viewpoint', 'ADVENTURE'), width: 1079, height: 1200 },
+  { ...photo('oromia-beadwork', 'CULTURE'), width: 1080, height: 771, credit: 'Abenezer Yonas / Visit Oromia' },
+  { ...photo('oromia-winding-road', 'NATURE'), width: 1080, height: 608, credit: 'Visit Oromia' },
+  { ...photo('oromia-olive-baboon', 'WILDLIFE'), width: 1080, height: 608, credit: 'Visit Oromia' },
+  { ...photo('oromia-farmland-aerial', 'NATURE'), width: 1080, height: 608, credit: 'Visit Oromia' },
   {
     id: 'highlands-film',
     kind: 'VIDEO',
     category: 'NATURE',
     url: '/media/hero.mp4',
-    posterUrl: img('simien-mountains'),
-    width: 1920,
-    height: 1080,
+    posterUrl: img('hero-poster'),
+    width: 720,
+    height: 1280,
+    credit: 'Ilkee eco-tourism site film: Visit Oromia, SOKO',
   },
 ] as const satisfies readonly GalleryEntry[];
 
@@ -461,6 +468,6 @@ export const DEFAULT_SETTINGS = {
   },
   heroVideoUrl: '/media/hero.mp4',
   heroVideoMobileUrl: '/media/hero-mobile.mp4',
-  heroPosterUrl: img('simien-mountains'),
+  heroPosterUrl: img('hero-poster'),
   social: {},
 };

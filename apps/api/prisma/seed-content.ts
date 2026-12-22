@@ -155,6 +155,7 @@ export async function seedContent(prisma: Db, vendorId: string, authorId: string
       category: entry.category,
       url: entry.url,
       posterUrl: 'posterUrl' in entry ? (entry.posterUrl ?? null) : null,
+      credit: 'credit' in entry ? (entry.credit ?? null) : null,
       title: text.title,
       alt: text.alt,
       width: entry.width,

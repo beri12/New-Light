@@ -155,6 +155,7 @@ export function localGallery(locale: AppLocale): GalleryView[] {
     alt: text.gallery[entry.id].alt,
     width: entry.width,
     height: entry.height,
+    credit: ('credit' in entry ? entry.credit : null) ?? null,
   }));
 }
 

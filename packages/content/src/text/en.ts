@@ -480,6 +480,12 @@ export const en: SiteText = {
     'bale-mountains': { title: 'The Sanetti Plateau', alt: 'Giant lobelias on a high moorland plateau' },
     'highland-village': { title: 'A highland village at sunrise', alt: 'Round thatched houses among terraced fields in the mist' },
     'rift-valley': { title: 'Flamingos in the Rift Valley', alt: 'Flamingos on a lake shore with acacia trees' },
-    'highlands-film': { title: 'Ethiopia in motion', alt: 'A short film of Ethiopian landscapes' },
+    'highlands-film': { title: 'Ilkee eco-tourism site, Oromia', alt: 'A short film of coffee picking and drying at the Ilkee eco-tourism site' },
+    'oromo-cultural-dress': { title: 'Traditional Oromo dress', alt: 'A group in white cotton Oromo dress with red and black woven borders on the steps of a building' },
+    'highland-viewpoint': { title: 'Above the highland valleys', alt: 'A traveller in a sun hat sits on a grassy edge looking over steep green valleys' },
+    'oromia-beadwork': { title: 'Beadwork and welcome in Oromia', alt: 'An older woman in a beaded collar and cowrie-shell cape beside a smiling visitor dressed the same way' },
+    'oromia-winding-road': { title: 'A winding road through Oromia', alt: 'An aerial view of a road curving around a forested hill, with two cars on the bend' },
+    'oromia-olive-baboon': { title: 'Olive baboon on the road', alt: 'An olive baboon walking across a paved road at the edge of the bush' },
+    'oromia-farmland-aerial': { title: 'Orchards from the air', alt: 'An aerial view of neat rows of green trees divided by red earth tracks' },
   },
 };

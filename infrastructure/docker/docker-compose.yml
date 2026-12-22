@@ -10,13 +10,13 @@ services:
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-selam}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_in_production}
-      POSTGRES_DB: ${POSTGRES_DB:-selam}
+      POSTGRES_DB: ${POSTGRES_DB:-NewTravel}
     ports:
       - '5432:5432'
     volumes:
       - postgres-data:/var/lib/postgresql/data
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-selam} -d ${POSTGRES_DB:-selam}']
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-selam} -d ${POSTGRES_DB:-NewTravel}']
       interval: 10s
       timeout: 5s
       retries: 10
@@ -64,7 +64,7 @@ services:
         condition: service_healthy
     environment:
       NODE_ENV: production
-      DATABASE_URL: postgresql://${POSTGRES_USER:-selam}:${POSTGRES_PASSWORD:-change_me_in_production}@postgres:5432/${POSTGRES_DB:-selam}?schema=public
+      DATABASE_URL: postgresql://${POSTGRES_USER:-selam}:${POSTGRES_PASSWORD:-change_me_in_production}@postgres:5432/${POSTGRES_DB:-NewTravel}?schema=public
       REDIS_HOST: redis
       REDIS_PORT: '6379'
       API_PORT: '4000'

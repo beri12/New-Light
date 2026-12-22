@@ -14,6 +14,7 @@ export interface LightboxItem {
   posterUrl?: string | null;
   title: string;
   alt: string;
+  credit?: string | null;
 }
 
 /** Full-screen viewer: arrow keys, Escape, swipe, focus kept inside while open. */
@@ -134,7 +135,10 @@ export function Lightbox({
                     <Image src={item.url} alt={item.alt} fill sizes="100vw" className="object-contain" />
                   )}
                 </div>
-                <figcaption className="mt-4 text-center font-[family-name:var(--font-display)] text-xl">{item.title}</figcaption>
+                <figcaption className="mt-4 text-center">
+                  <span className="block font-[family-name:var(--font-display)] text-xl">{item.title}</span>
+                  {item.credit ? <span className="mt-1 block text-xs text-ivory/60">{item.credit}</span> : null}
+                </figcaption>
               </motion.figure>
             </AnimatePresence>
             {count > 1 ? (

@@ -41,7 +41,7 @@
     "pause": "Pause the background film",
     "play": "Play the background film",
     "nowShowing": "Now showing",
-    "nowShowingPlace": "Simien Mountains, Amhara"
+    "nowShowingPlace": "Ilkee eco-tourism site, Oromia"
   },
   "search": {
     "label": "Find your adventure",
@@ -95,7 +95,10 @@
     "testimonialsTitle": "In their own words",
     "ctaTitle": "Your Ethiopian journey starts with a conversation",
     "ctaBody": "Tell us when you would like to travel and what you dream of seeing. A specialist replies within one working day.",
-    "ctaButton": "Start planning"
+    "ctaButton": "Start planning",
+    "momentsEyebrow": "On the road",
+    "momentsTitle": "Moments from the places we visit",
+    "momentsBody": "Real days with our travellers in Oromia: highland viewpoints, beadwork and welcome in the villages, winding roads through the forest and the wildlife at the roadside."
   },
   "categories": {
     "destination": {

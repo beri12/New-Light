@@ -480,6 +480,12 @@ export const es: SiteText = {
     'bale-mountains': { title: 'La meseta de Sanetti', alt: 'Lobelias gigantes en un páramo de altura' },
     'highland-village': { title: 'Una aldea de las tierras altas al amanecer', alt: 'Casas redondas con techo de paja entre campos en terrazas con niebla' },
     'rift-valley': { title: 'Flamencos en el valle del Rift', alt: 'Flamencos en la orilla de un lago con acacias' },
-    'highlands-film': { title: 'Etiopía en movimiento', alt: 'Un breve vídeo de paisajes etíopes' },
+    'highlands-film': { title: 'Sitio ecoturístico de Ilkee, Oromía', alt: 'Breve película sobre la recolección y el secado del café en el sitio ecoturístico de Ilkee' },
+    'oromo-cultural-dress': { title: 'Vestimenta tradicional oromo', alt: 'Un grupo con trajes oromo de algodón blanco y bordes tejidos rojos y negros en la escalinata de un edificio' },
+    'highland-viewpoint': { title: 'Sobre los valles de las tierras altas', alt: 'Una viajera con sombrero sentada al borde de una ladera de hierba, frente a valles verdes y escarpados' },
+    'oromia-beadwork': { title: 'Abalorios y hospitalidad en Oromía', alt: 'Una mujer mayor con collar de cuentas y capa de cauris junto a una visitante sonriente vestida igual' },
+    'oromia-winding-road': { title: 'Una carretera sinuosa en Oromía', alt: 'Vista aérea de una carretera que rodea una colina boscosa, con dos coches en la curva' },
+    'oromia-olive-baboon': { title: 'Babuino oliva en la carretera', alt: 'Un babuino oliva cruzando una carretera asfaltada junto al monte' },
+    'oromia-farmland-aerial': { title: 'Huertos desde el aire', alt: 'Vista aérea de hileras ordenadas de árboles verdes divididas por caminos de tierra roja' },
   },
 };

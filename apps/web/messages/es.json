@@ -41,7 +41,7 @@
     "pause": "Pausar el vídeo de fondo",
     "play": "Reproducir el vídeo de fondo",
     "nowShowing": "En pantalla",
-    "nowShowingPlace": "Montañas Simien, Amhara"
+    "nowShowingPlace": "Ecoturismo en Ilkee, Oromía"
   },
   "search": {
     "label": "Encuentra tu aventura",
@@ -95,7 +95,10 @@
     "testimonialsTitle": "En sus propias palabras",
     "ctaTitle": "Tu viaje a Etiopía empieza con una conversación",
     "ctaBody": "Cuéntanos cuándo te gustaría viajar y qué sueñas con ver. Un especialista te responde en un día laborable.",
-    "ctaButton": "Empezar a planificar"
+    "ctaButton": "Empezar a planificar",
+    "momentsEyebrow": "En el camino",
+    "momentsTitle": "Momentos de los lugares que visitamos",
+    "momentsBody": "Días reales con nuestros viajeros en Oromía: miradores de las tierras altas, abalorios y hospitalidad en los pueblos, carreteras sinuosas entre bosques y fauna junto al camino."
   },
   "categories": {
     "destination": {
