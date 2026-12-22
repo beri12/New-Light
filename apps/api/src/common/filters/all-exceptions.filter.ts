@@ -15,6 +15,8 @@ interface ErrorBody {
   message: string | string[];
   path: string;
   timestamp: string;
+  /** Field errors (i18n keys) for form validation failures. */
+  errors?: Record<string, string>;
 }
 
 /**
@@ -33,11 +35,15 @@ export class AllExceptionsFilter implements ExceptionFilter {
     let status = HttpStatus.INTERNAL_SERVER_ERROR;
     let message: string | string[] = 'Something went wrong';
     let error = 'InternalServerError';
+    let errors: Record<string, string> | undefined;
 
     if (exception instanceof HttpException) {
       status = exception.getStatus();
       const payload = exception.getResponse();
       error = exception.name;
+      if (typeof payload === 'object' && payload && 'errors' in payload) {
+        errors = (payload as { errors?: Record<string, string> }).errors;
+      }
       message =
         typeof payload === 'string'
           ? payload
@@ -76,6 +82,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
       message,
       path: request.url,
       timestamp: new Date().toISOString(),
+      ...(errors ? { errors } : {}),
     };
 
     response.status(status).json(body);

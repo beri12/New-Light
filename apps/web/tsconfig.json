@@ -26,6 +26,8 @@
       "@/*": [
         "./*"
       ],
+      "@selam/content": ["../../packages/content/src"],
+      "@selam/content/*": ["../../packages/content/src/*"],
       "@selam/shared-types": [
         "../../packages/shared-types/src"
       ]

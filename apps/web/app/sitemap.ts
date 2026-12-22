@@ -1,54 +1,44 @@
+import { LOCALES, LOCALE_META, DEFAULT_LOCALE } from '@selam/content/locales';
 import type { MetadataRoute } from 'next';
-import { api } from '@/lib/api';
+import { getDestinations, getPosts, getTours } from '@/lib/content';
+import { SITE_URL } from '@/lib/seo';
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
+const STATIC = [
+  ['', 1],
+  ['/destinations', 0.9],
+  ['/tours', 0.9],
+  ['/hotels', 0.6],
+  ['/flights', 0.6],
+  ['/gallery', 0.6],
+  ['/blog', 0.7],
+  ['/about', 0.6],
+  ['/contact', 0.6],
+  ['/faq', 0.6],
+  ['/privacy', 0.2],
+  ['/terms', 0.2],
+] as const;
 
-/** Static routes always, plus whatever the API currently publishes. */
+/** One entry per path, listing every language version as an hreflang alternate. */
+function entry(path: string, priority: number, lastModified?: string | Date): MetadataRoute.Sitemap[number] {
+  const languages = Object.fromEntries(LOCALES.map((locale) => [LOCALE_META[locale].htmlLang, `${SITE_URL}/${locale}${path}`]));
+  return {
+    url: `${SITE_URL}/${DEFAULT_LOCALE}${path}`,
+    lastModified: lastModified ? new Date(lastModified) : new Date(),
+    priority,
+    alternates: { languages },
+  };
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const staticRoutes = [
-    '',
-    '/destinations',
-    '/tours',
-    '/hotels',
-    '/experiences',
-    '/events',
-    '/travel-guide',
-    '/about',
-    '/contact',
-    '/faq',
-    '/privacy',
-    '/terms',
-  ].map((path) => ({
-    url: `${SITE}${path}`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
-    priority: path === '' ? 1 : 0.7,
-  }));
-
-  const [destinations, tours] = await Promise.allSettled([
-    api.destinations.list({ perPage: 100 }),
-    api.tours.list({ perPage: 100 }),
+  const [destinations, tours, posts] = await Promise.all([
+    getDestinations(DEFAULT_LOCALE),
+    getTours(DEFAULT_LOCALE),
+    getPosts(DEFAULT_LOCALE),
   ]);
-
-  const destinationRoutes =
-    destinations.status === 'fulfilled'
-      ? destinations.value.data.map((destination) => ({
-          url: `${SITE}/destinations/${destination.slug}`,
-          lastModified: new Date(),
-          changeFrequency: 'monthly' as const,
-          priority: 0.8,
-        }))
-      : [];
-
-  const tourRoutes =
-    tours.status === 'fulfilled'
-      ? tours.value.data.map((tour) => ({
-          url: `${SITE}/tours/${tour.slug}`,
-          lastModified: new Date(),
-          changeFrequency: 'weekly' as const,
-          priority: 0.9,
-        }))
-      : [];
-
-  return [...staticRoutes, ...destinationRoutes, ...tourRoutes];
+  return [
+    ...STATIC.map(([path, priority]) => entry(path, priority)),
+    ...destinations.map((item) => entry(`/destinations/${item.slug}`, 0.8)),
+    ...tours.map((item) => entry(`/tours/${item.slug}`, 0.9)),
+    ...posts.map((item) => entry(`/blog/${item.slug}`, 0.6, item.publishedAt ?? undefined)),
+  ];
 }

@@ -6,7 +6,10 @@ import type {
   TourSummaryDto,
 } from '@selam/shared-types';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api';
+const API_URL =
+  typeof window === 'undefined'
+    ? (process.env.API_INTERNAL_URL ?? process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api')
+    : '/api';
 
 export class ApiError extends Error {
   constructor(

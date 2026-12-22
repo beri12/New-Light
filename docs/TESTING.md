@@ -11,6 +11,26 @@ Tests need the Prisma client generated first: `npm run db:generate`.
 
 ## What is covered now
 
+`apps/api/src/content/localize.spec.ts`, `src/enquiries/enquiries.spec.ts`, `src/admin/schemas.spec.ts`
+
+- Locale resolution and the English fallback flag
+- Enquiry validation and reference format
+- Admin input validation: WhatsApp number normalisation, https-only URLs, testimonials need consent
+
+`packages/content/scripts/check-coverage.ts` (`npm test -w @selam/content`)
+
+- Every language has every content field and list item; prints text identical to English for review
+
+`apps/web/e2e` (Playwright, `npm run test:e2e` against a running site)
+
+- Each of the six languages: `lang` and `dir`, translated destination content, no hydration errors,
+  no horizontal scroll on a phone
+- `hreflang` alternates and canonical URL
+- A Spanish tour enquiry: validation messages, stored with a reference, success screen
+
+The API tests run on Vitest: NestJS 12 is published as ES modules, which Jest's CommonJS runtime
+cannot load. `jest.fn` in the specs maps to `vi.fn` through `src/test-setup.ts`.
+
 `apps/api/src/coupons/coupons.service.spec.ts`
 
 - Percentage and fixed discounts

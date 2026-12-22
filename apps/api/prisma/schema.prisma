@@ -8,7 +8,6 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 // ---------------------------------------------------------------------------
@@ -43,6 +42,32 @@ enum Locale {
   ti
   ar
   fr
+  es
+}
+
+enum EnquiryKind {
+  TOUR
+  HOTEL
+  FLIGHT
+  CONTACT
+}
+
+enum EnquiryStatus {
+  PENDING
+  CONTACTED
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+enum GalleryCategory {
+  NATURE
+  CULTURE
+  ADVENTURE
+  HISTORICAL
+  WILDLIFE
+  FOOD
+  FESTIVALS
 }
 
 enum VendorType {
@@ -95,6 +120,7 @@ enum TourCategory {
   BUDGET
   BUSINESS
   EDUCATIONAL
+  FOOD_COFFEE
 }
 
 enum Difficulty {
@@ -507,6 +533,8 @@ model Destination {
   state               PublishState          @default(DRAFT)
   travelTips          String?
   culturalNotes       String?
+  bestSeasonNote      String?
+  videoUrl            String?
   seoTitle            String?
   seoDescription      String?
   // Translations keyed by locale: { "am": { "name": "...", "summary": "..." } }
@@ -555,6 +583,8 @@ model Attraction {
   entryFee      Decimal? @db.Decimal(12, 2)
   openingHours  String?
   position      Int      @default(0)
+  // { "am": { "name": "...", "description": "..." } }
+  translations  Json     @default("{}")
 
   destination Destination @relation(fields: [destinationId], references: [id], onDelete: Cascade)
 
@@ -599,6 +629,9 @@ model Tour {
   ratingCount        Int          @default(0)
   seoTitle           String?
   seoDescription     String?
+  // Destination slugs in visiting order; drives the route drawn on the map
+  route              String[]     @default([])
+  // Per-locale text: { "en": TourText, "am": TourText, ... }
   translations       Json         @default("{}")
   createdAt          DateTime     @default(now())
   updatedAt          DateTime     @updatedAt
@@ -612,6 +645,8 @@ model Tour {
   pricingTiers  TourGroupPrice[]
   reviews       Review[]
   wishlistItems WishlistItem[]
+  enquiries     Enquiry[]
+  testimonials  Testimonial[]
 
   @@index([state, isFeatured])
   @@index([category])
@@ -628,6 +663,8 @@ model TourItineraryDay {
   destinationId String?
   mealsIncluded String? // B, L, D
   accommodation String?
+  // { "am": { "title": "...", "description": "...", "accommodation": "..." } }
+  translations  Json    @default("{}")
 
   tour        Tour         @relation(fields: [tourId], references: [id], onDelete: Cascade)
   destination Destination? @relation(fields: [destinationId], references: [id])
@@ -1268,10 +1305,14 @@ model BlogPost {
   body        String
   coverImageUrl String?
   tags        String[]
+  category    String       @default("travel-guide")
+  isFeatured  Boolean      @default(false)
   state       PublishState @default(DRAFT)
   publishedAt DateTime?
   seoTitle    String?
   seoDescription String?
+  // { "am": { "title", "excerpt", "body", "seoTitle", "seoDescription" } }
+  translations Json        @default("{}")
   createdAt   DateTime     @default(now())
   updatedAt   DateTime     @updatedAt
 
@@ -1349,4 +1390,102 @@ model ExchangeRate {
   @@unique([baseCurrency, quoteCurrency, fetchedAt])
   @@index([baseCurrency, quoteCurrency])
   @@map("exchange_rates")
+}
+
+// ---------------------------------------------------------------------------
+// Enquiries, the CMS pieces the public site reads
+// ---------------------------------------------------------------------------
+
+// A request for a tour, a hotel, a flight or a general question. Nothing here
+// is a confirmed reservation: staff follow up and move the status along.
+model Enquiry {
+  id              String        @id @default(cuid())
+  reference       String        @unique
+  kind            EnquiryKind
+  status          EnquiryStatus @default(PENDING)
+  locale          Locale        @default(en)
+  fullName        String
+  email           String
+  phone           String?
+  country         String?
+  travellers      Int?
+  travelDate      DateTime?     @db.Date
+  message         String?
+  // Kind specific fields: hotel dates and room, flight route and class
+  details         Json          @default("{}")
+  tourId          String?
+  adminNotes      String?
+  source          String?
+  statusChangedAt DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  tour Tour? @relation(fields: [tourId], references: [id], onDelete: SetNull)
+
+  @@index([kind, status, createdAt])
+  @@index([email])
+  @@map("enquiries")
+}
+
+// Only real, consented customer words. verifiedBooking is set by staff when
+// the review matches an enquiry that was completed.
+model Testimonial {
+  id              String       @id @default(cuid())
+  customerName    String
+  country         String?
+  photoUrl        String?
+  rating          Int
+  quote           String
+  tourId          String?
+  verifiedBooking Boolean      @default(false)
+  consentGiven    Boolean      @default(false)
+  state           PublishState @default(DRAFT)
+  position        Int          @default(0)
+  // { "am": { "quote": "..." } }
+  translations    Json         @default("{}")
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  tour Tour? @relation(fields: [tourId], references: [id], onDelete: SetNull)
+
+  @@index([state, position])
+  @@map("testimonials")
+}
+
+model GalleryItem {
+  id           String          @id @default(cuid())
+  kind         MediaKind       @default(IMAGE)
+  category     GalleryCategory
+  url          String
+  posterUrl    String?
+  title        String
+  alt          String
+  credit       String?
+  width        Int?
+  height       Int?
+  position     Int             @default(0)
+  state        PublishState    @default(PUBLISHED)
+  // { "am": { "title": "...", "alt": "..." } }
+  translations Json            @default("{}")
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  @@index([state, category, position])
+  @@map("gallery_items")
+}
+
+model Faq {
+  id           String       @id @default(cuid())
+  category     String       @default("general")
+  question     String
+  answer       String
+  position     Int          @default(0)
+  state        PublishState @default(PUBLISHED)
+  // { "am": { "question": "...", "answer": "..." } }
+  translations Json         @default("{}")
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  @@index([state, position])
+  @@map("faqs")
 }

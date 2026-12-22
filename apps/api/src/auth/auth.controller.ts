@@ -1,3 +1,4 @@
+import { Throttle } from '@nestjs/throttler';
 import { Body, Controller, Get, HttpCode, HttpStatus, Post, Req } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import type { Request } from 'express';
@@ -28,6 +29,8 @@ export class AuthController {
 
   @Public()
   @Post('login')
+  // Slows password guessing: 10 attempts per 15 minutes per address.
+  @Throttle({ default: { limit: 10, ttl: 15 * 60_000 } })
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Exchange credentials for tokens' })
   login(@Body() dto: LoginDto, @Req() req: Request): Promise<AuthTokensDto> {
@@ -52,6 +55,7 @@ export class AuthController {
 
   @Public()
   @Post('forgot-password')
+  @Throttle({ default: { limit: 5, ttl: 15 * 60_000 } })
   @HttpCode(HttpStatus.ACCEPTED)
   @ApiOperation({ summary: 'Start a password reset' })
   async forgotPassword(@Body() dto: ForgotPasswordDto): Promise<{ accepted: true }> {

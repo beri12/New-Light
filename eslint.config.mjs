@@ -35,4 +35,10 @@ export default tseslint.config(
     files: ['apps/api/prisma/seed.ts', '**/*.spec.ts'],
     rules: { 'no-console': 'off', '@typescript-eslint/no-explicit-any': 'off' },
   },
+  {
+    // Node build and check scripts: Node globals, and logging is their output.
+    files: ['scripts/**/*.{js,mjs}', 'packages/*/scripts/**/*.ts'],
+    languageOptions: { globals: { Buffer: 'readonly', process: 'readonly', console: 'readonly', URL: 'readonly' } },
+    rules: { 'no-console': 'off' },
+  },
 );
