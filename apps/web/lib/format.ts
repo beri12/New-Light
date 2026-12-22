@@ -13,12 +13,15 @@ export function intlLocale(locale: string): string {
 export function formatMoney(amount: string | number, currency = 'USD', locale = 'en'): string {
   const value = typeof amount === 'number' ? amount : Number.parseFloat(amount);
   if (Number.isNaN(value)) return `${currency} ${amount}`;
-  return new Intl.NumberFormat(intlLocale(locale), {
+  const text = new Intl.NumberFormat(intlLocale(locale), {
     style: 'currency',
     currency,
     maximumFractionDigits: value % 1 === 0 ? 0 : 2,
     numberingSystem: 'latn',
   }).format(value);
+  // In right-to-left text a Latin currency code next to digits gets reordered
+  // ("$US 2,450"); a first-strong isolate keeps the amount in one piece.
+  return LOCALE_META[locale as AppLocale]?.dir === 'rtl' ? `\u2068${text.replace(/\u200f/g, '')}\u2069` : text;
 }
 
 export function formatNumber(value: number, locale = 'en'): string {

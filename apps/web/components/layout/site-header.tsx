@@ -120,7 +120,7 @@ export function SiteHeader({ menu }: { menu: MenuData }) {
             <Logo />
           </Link>
 
-          <nav className="ms-6 hidden flex-1 items-center gap-1 xl:flex" aria-label="Main">
+          <nav className="ms-4 hidden min-w-0 flex-1 items-center gap-0.5 xl:flex 2xl:ms-6 2xl:gap-1" aria-label="Main">
             <MenuTrigger
               label={t('destinations')}
               active={isActive('/destinations')}
@@ -148,7 +148,7 @@ export function SiteHeader({ menu }: { menu: MenuData }) {
                 href={link.href}
                 onMouseEnter={() => setOpenMenu(null)}
                 aria-current={isActive(link.href) ? 'page' : undefined}
-                className="link-underline mx-2.5 py-1 text-[0.92rem] font-medium"
+                className="link-underline mx-2 whitespace-nowrap py-1 text-[0.88rem] font-medium 2xl:mx-2.5 2xl:text-[0.92rem]"
               >
                 {link.label}
               </Link>
@@ -159,7 +159,7 @@ export function SiteHeader({ menu }: { menu: MenuData }) {
             <LanguageSwitcher tone={solid ? 'dark' : 'light'} />
             <Link
               href="/contact"
-              className={`btn hidden min-h-11 px-5 text-sm sm:inline-flex ${solid ? 'btn-forest' : 'btn-gold'}`}
+              className={`btn hidden min-h-11 whitespace-nowrap px-5 text-sm sm:inline-flex ${solid ? 'btn-forest' : 'btn-gold'}`}
             >
               {t('bookNow')}
               <ArrowUpRight className="rtl-flip size-4" aria-hidden="true" />
@@ -381,7 +381,7 @@ function MenuTrigger({
       onMouseEnter={onOpen}
       onClick={onToggle}
       aria-expanded={open}
-      className={`inline-flex min-h-11 items-center gap-1 rounded-full px-3 text-[0.92rem] font-medium ${
+      className={`inline-flex min-h-11 items-center gap-1 whitespace-nowrap rounded-full px-2.5 text-[0.88rem] font-medium 2xl:px-3 2xl:text-[0.92rem] ${
         active ? 'text-gold' : ''
       }`}
     >
