@@ -17,7 +17,7 @@ type Props = { params: Promise<{ locale: AppLocale }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'about' });
-  return pageMetadata(locale, '/about', { title: t('metaTitle'), description: t('metaDescription'), image: '/media/guides-highlands.webp' });
+  return pageMetadata(locale, '/about', { title: t('metaTitle'), description: t('metaDescription'), image: '/media/photos/highland-viewpoint.webp' });
 }
 
 export default async function AboutPage({ params }: Props) {
@@ -26,9 +26,9 @@ export default async function AboutPage({ params }: Props) {
   const [t, nav] = await Promise.all([getTranslations('about'), getTranslations('nav')]);
 
   const chapters = [
-    { title: t('philosophyTitle'), body: t('philosophyBody'), image: '/media/simien-mountains.webp' },
-    { title: t('expertiseTitle'), body: t('expertiseBody'), image: '/media/lalibela.webp' },
-    { title: t('guidesTitle'), body: t('guidesBody'), image: '/media/guides-highlands.webp' },
+    { title: t('philosophyTitle'), body: t('philosophyBody'), image: '/media/photos/simien-mountains.webp' },
+    { title: t('expertiseTitle'), body: t('expertiseBody'), image: '/media/photos/lalibela.webp' },
+    { title: t('guidesTitle'), body: t('guidesBody'), image: '/media/photos/omo-valley-travellers.webp' },
   ];
   const values = [
     { icon: Leaf, title: t('sustainabilityTitle'), body: t('sustainabilityBody') },
@@ -47,7 +47,7 @@ export default async function AboutPage({ params }: Props) {
         eyebrow={t('eyebrow')}
         title={t('title')}
         intro={t('intro')}
-        image="/media/highland-viewpoint.webp"
+        image="/media/photos/highland-viewpoint.webp"
         crumbs={[{ href: '/', label: nav('home') }, { label: nav('about') }]}
       />
 
@@ -91,7 +91,7 @@ export default async function AboutPage({ params }: Props) {
         </div>
       </section>
 
-      <StoryBand images={['/media/highland-village.webp', '/media/coffee-ceremony.webp', '/media/timkat.webp']} />
+      <StoryBand images={['/media/photos/oromo-cultural-dress.webp', '/media/photos/oromia-beadwork.webp', '/media/photos/blue-nile-gorge.webp']} />
 
       <section className="grain relative overflow-hidden bg-forest py-24 text-ivory">
         <div className="container-page grid gap-8 md:grid-cols-2">

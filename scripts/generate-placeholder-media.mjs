@@ -6,7 +6,7 @@
  * them with licensed photography through the admin media library (or by
  * dropping files with the same names here). Run: node scripts/generate-placeholder-media.mjs
  */
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,12 +16,7 @@ const sharp = require('sharp');
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const OUT = join(root, 'apps/web/public/media');
 
-// The media folder now holds real photographs under the same names: never
-// overwrite them by accident.
-if (existsSync(join(OUT, 'lalibela.webp')) && process.env.FORCE !== '1') {
-  console.error('public/media already holds real photos; set FORCE=1 to overwrite them with placeholders');
-  process.exit(1);
-}
+// Real photographs live in public/media/photos and are never touched here.
 mkdirSync(OUT, { recursive: true });
 
 const W = 1600;

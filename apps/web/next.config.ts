@@ -35,7 +35,9 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/media/:path*',
-        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+        // One day, not "immutable": a file replaced under the same name must
+        // show up. Files that change content should still get a new name.
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
       },
     ];
   },

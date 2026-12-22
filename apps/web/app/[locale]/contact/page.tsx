@@ -18,7 +18,7 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'contact' });
-  return pageMetadata(locale, '/contact', { title: t('metaTitle'), description: t('metaDescription'), image: '/media/coffee-ceremony.webp' });
+  return pageMetadata(locale, '/contact', { title: t('metaTitle'), description: t('metaDescription'), image: '/media/photos/blue-nile-falls.webp' });
 }
 
 export default async function ContactPage({ params, searchParams }: Props) {
@@ -48,7 +48,7 @@ export default async function ContactPage({ params, searchParams }: Props) {
         eyebrow={t('eyebrow')}
         title={t('title')}
         intro={t('intro')}
-        image="/media/blue-nile-falls.webp"
+        image="/media/photos/blue-nile-falls.webp"
         crumbs={[{ href: '/', label: nav('home') }, { label: nav('contact') }]}
         compact
       />

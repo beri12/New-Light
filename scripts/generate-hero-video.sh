@@ -2,14 +2,7 @@
 # Builds the placeholder hero films (desktop 1920x1080, mobile 720x1280) from
 # the illustrated frames: slow push-ins with crossfades, silent, ~20 s loop.
 # Needs ffmpeg. Run after: node scripts/generate-placeholder-media.mjs --frames
-# The site now ships a real film (see public/media/CREDITS.md), so this script
-# refuses to overwrite it unless FORCE=1 is set.
-set -euo pipefail
-cd "$(dirname "$0")/.."
-if [ -f apps/web/public/media/hero.mp4 ] && [ "${FORCE:-0}" != "1" ]; then
-  echo "hero.mp4 already exists (a real film); set FORCE=1 to replace it with the placeholder" >&2
-  exit 1
-fi
+# The real film lives in public/media/film and is never touched here.
 F=.media-frames
 OUT=apps/web/public/media
 SCENES=(simien-mountains lalibela lake-tana danakil-depression awash-national-park)

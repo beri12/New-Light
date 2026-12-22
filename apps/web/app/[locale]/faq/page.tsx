@@ -13,7 +13,7 @@ type Props = { params: Promise<{ locale: AppLocale }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'faq' });
-  return pageMetadata(locale, '/faq', { title: t('metaTitle'), description: t('metaDescription'), image: '/media/lake-tana.webp' });
+  return pageMetadata(locale, '/faq', { title: t('metaTitle'), description: t('metaDescription'), image: '/media/photos/lake-tana.webp' });
 }
 
 export default async function FaqPage({ params }: Props) {
@@ -47,7 +47,7 @@ export default async function FaqPage({ params }: Props) {
         eyebrow={t('eyebrow')}
         title={t('title')}
         intro={t('intro')}
-        image="/media/lake-tana.webp"
+        image="/media/photos/lake-tana.webp"
         crumbs={[{ href: '/', label: nav('home') }, { label: nav('faq') }]}
         compact
       />

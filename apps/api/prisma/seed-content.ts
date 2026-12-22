@@ -182,5 +182,27 @@ export async function seedContent(prisma: Db, vendorId: string, authorId: string
     });
   }
 
+  // The home film and poster moved to new file names (an old name stays
+  // cached by browsers). Move a database still on a shipped default to the
+  // new files; a film or poster the operator chose is left alone.
+  const OLD_MEDIA: Record<string, string[]> = {
+    heroVideoUrl: ['/media/hero.mp4'],
+    heroVideoMobileUrl: ['/media/hero-mobile.mp4'],
+    heroPosterUrl: ['/media/hero-poster.webp', '/media/simien-mountains.webp'],
+  };
+  const site = await prisma.setting.findUnique({ where: { key: 'site' } });
+  if (site && site.value && typeof site.value === 'object' && !Array.isArray(site.value)) {
+    const value = { ...(site.value as Record<string, unknown>) };
+    let changed = false;
+    for (const [field, oldUrls] of Object.entries(OLD_MEDIA)) {
+      const current = value[field];
+      if (typeof current === 'string' && oldUrls.includes(current)) {
+        value[field] = DEFAULT_SETTINGS[field as keyof typeof DEFAULT_SETTINGS];
+        changed = true;
+      }
+    }
+    if (changed) await prisma.setting.update({ where: { key: 'site' }, data: { value: value as object } });
+  }
+
   return { destinations: DESTINATIONS.length, tours: TOURS.length, posts: POSTS.length, faqs: FAQS.length, gallery: GALLERY.length };
 }

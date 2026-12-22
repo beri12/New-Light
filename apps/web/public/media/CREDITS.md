@@ -1,17 +1,23 @@
 # Media in this folder
 
+Real photographs are in `photos/`, the home film in `film/`, and illustrated
+placeholders directly here. When you replace a file with different content,
+give it a **new name** (for example `photos/lalibela-2.webp`) and point the
+destination or gallery item at it: browsers keep `/media` files for a day,
+so a new file under an old name can stay hidden behind the old one.
+
 ## Real media (supplied by the site operator)
 
 | File | What it shows | Source shown on the media |
 | --- | --- | --- |
-| `hero.mp4`, `hero-mobile.mp4`, `hero-poster.webp` | Coffee picking and drying at the Ilkee eco-tourism site, Oromia (silent, trimmed to the footage, without the title and end cards) | Visit Oromia, SOKO (end card of the original film) |
-| `oromia-beadwork.webp` | Beadwork and welcome in Oromia | Abenezer Yonas / Visit Oromia (watermark) |
-| `oromia-winding-road.webp` | Aerial view of a winding road | Visit Oromia (watermark) |
-| `oromia-olive-baboon.webp` | Olive baboon on the road | Visit Oromia (watermark) |
-| `oromia-farmland-aerial.webp` | Orchards from the air | Visit Oromia (watermark) |
-| `oromo-cultural-dress.webp` | Group in traditional Oromo dress | Not stated: add the photographer in Admin, Gallery, Credit |
-| `highland-viewpoint.webp` | Traveller above highland valleys | Not stated: add the photographer in Admin, Gallery, Credit |
-| `lalibela.webp`, `simien-mountains.webp`, `danakil-depression.webp`, `lake-tana.webp`, `gondar.webp`, `omo-valley.webp`, `blue-nile-falls.webp`, `blue-nile-gorge.webp`, `omo-valley-travellers.webp` | Destination photos supplied in December 2026 | **Not stated.** Confirm you hold a licence for each before launch, and record the photographer in Admin, Gallery, Credit |
+| `film/ilkee.mp4`, `film/ilkee-mobile.mp4`, `photos/ilkee-poster.webp` | Coffee picking and drying at the Ilkee eco-tourism site, Oromia (silent, trimmed to the footage, without the title and end cards) | Visit Oromia, SOKO (end card of the original film) |
+| `photos/oromia-beadwork.webp` | Beadwork and welcome in Oromia | Abenezer Yonas / Visit Oromia (watermark) |
+| `photos/oromia-winding-road.webp` | Aerial view of a winding road | Visit Oromia (watermark) |
+| `photos/oromia-olive-baboon.webp` | Olive baboon on the road | Visit Oromia (watermark) |
+| `photos/oromia-farmland-aerial.webp` | Orchards from the air | Visit Oromia (watermark) |
+| `photos/oromo-cultural-dress.webp` | Group in traditional Oromo dress | Not stated: add the photographer in Admin, Gallery, Credit |
+| `photos/highland-viewpoint.webp` | Traveller above highland valleys | Not stated: add the photographer in Admin, Gallery, Credit |
+| `photos/lalibela.webp`, `photos/simien-mountains.webp`, `photos/danakil-depression.webp`, `photos/lake-tana.webp`, `photos/gondar.webp`, `photos/omo-valley.webp`, `photos/blue-nile-falls.webp`, `photos/blue-nile-gorge.webp`, `photos/omo-valley-travellers.webp` | Destination photos supplied in December 2026 | **Not stated.** Confirm you hold a licence for each before launch, and record the photographer in Admin, Gallery, Credit |
 
 These supplied photos are 390 to 680 pixels wide, so they look soft as
 full-screen page backgrounds. Replace them with originals at least 1920 pixels
@@ -35,8 +41,8 @@ photography you hold a licence for:
 
 - Upload through **Admin → Media** and pick the new file on the destination,
   tour, post or gallery item; or
-- Drop a file with the same name here (for example `lalibela.webp`, at least
-  1600 × 1067).
+- Add the file to `photos/` under a new name (at least 1920 pixels wide), add
+  that name to `PHOTOS` in `packages/content/src/catalog.ts`, and run `npm run db:seed`.
 
 Record the photographer and licence in the gallery item's "Credit" field: the
 site shows it under the image.

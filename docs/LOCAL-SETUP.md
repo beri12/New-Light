@@ -120,6 +120,26 @@ They cover all six languages, the language switcher (path, scroll and keyboard),
    and move it through Pending → Contacted → Confirmed.
 5. **Gallery:** open a photo; the lightbox shows its title and credit.
 
+## 8. Getting a new version
+
+Every time you take a new version of `main`, run all of these, in order:
+
+```bash
+git pull origin main
+npm install
+npm run db:migrate
+npm run db:seed
+```
+
+Then stop `npm run dev`, delete the `apps/web/.next` folder, start `npm run dev` again and
+reload the browser with Ctrl+F5.
+
+- `db:seed` is what puts new photos, captions and gallery items into your database: the
+  site reads them from there, so without it new images do not appear.
+- If you downloaded the project as a ZIP instead of cloning it, `git pull` does nothing.
+  Download a fresh ZIP of `main` (or clone it), copy your `.env` and `apps/web/.env.local`
+  into it, and run the steps above in the new folder.
+
 ## Troubleshooting
 
 | Problem | Fix |
@@ -128,4 +148,5 @@ They cover all six languages, the language switcher (path, scroll and keyboard),
 | `P3014 ... shadow database` | `ALTER ROLE selam CREATEDB;` |
 | `database "newtravel" does not exist` | Create it with quotes: `CREATE DATABASE "NewTravel" OWNER selam;` |
 | Admin changes take a minute to appear | `REVALIDATE_SECRET` must be the same in `.env` and `apps/web/.env.local` |
+| New photos or the new film do not appear | Run `npm run db:seed`, delete `apps/web/.next`, restart, Ctrl+F5 |
 | Port 3000 or 4000 in use | Stop the other process, or change `API_PORT` / run `next dev -p 3001` |

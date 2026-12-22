@@ -16,7 +16,7 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'tours' });
-  return pageMetadata(locale, '/tours', { title: t('metaTitle'), description: t('metaDescription'), image: '/media/lalibela.webp' });
+  return pageMetadata(locale, '/tours', { title: t('metaTitle'), description: t('metaDescription'), image: '/media/photos/lalibela.webp' });
 }
 
 const one = (value: string | string[] | undefined) => (typeof value === 'string' ? value : '');

@@ -8,7 +8,30 @@
  */
 import type { DestinationEntry, FaqEntry, GalleryEntry, PostEntry, TourEntry } from './types';
 
-const img = (name: string) => `/media/${name}.webp`;
+/**
+ * Real photographs live under /media/photos, illustrated placeholders under
+ * /media. A file that changes content must change name too: /media is cached
+ * by browsers and the image optimiser, so a new file under an old name can
+ * stay hidden behind the old one.
+ */
+export const PHOTOS = new Set<string>([
+  'lalibela',
+  'simien-mountains',
+  'danakil-depression',
+  'lake-tana',
+  'gondar',
+  'omo-valley',
+  'blue-nile-falls',
+  'blue-nile-gorge',
+  'omo-valley-travellers',
+  'highland-viewpoint',
+  'oromo-cultural-dress',
+  'oromia-beadwork',
+  'oromia-winding-road',
+  'oromia-olive-baboon',
+  'oromia-farmland-aerial',
+]);
+const img = (name: string) => (PHOTOS.has(name) ? `/media/photos/${name}.webp` : `/media/${name}.webp`);
 
 export const DESTINATIONS = [
   {
@@ -444,8 +467,8 @@ export const GALLERY = [
     id: 'highlands-film',
     kind: 'VIDEO',
     category: 'NATURE',
-    url: '/media/hero.mp4',
-    posterUrl: img('hero-poster'),
+    url: '/media/film/ilkee.mp4',
+    posterUrl: '/media/photos/ilkee-poster.webp',
     width: 720,
     height: 1280,
     credit: 'Ilkee eco-tourism site film: Visit Oromia, SOKO',
@@ -467,8 +490,8 @@ export const DEFAULT_SETTINGS = {
     es: 'Adís Abeba, Etiopía',
     fr: 'Addis-Abeba, Éthiopie',
   },
-  heroVideoUrl: '/media/hero.mp4',
-  heroVideoMobileUrl: '/media/hero-mobile.mp4',
-  heroPosterUrl: img('hero-poster'),
+  heroVideoUrl: '/media/film/ilkee.mp4',
+  heroVideoMobileUrl: '/media/film/ilkee-mobile.mp4',
+  heroPosterUrl: '/media/photos/ilkee-poster.webp',
   social: {},
 };

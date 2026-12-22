@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata(locale, '/destinations', {
     title: t('metaTitle'),
     description: t('metaDescription'),
-    image: '/media/simien-mountains.webp',
+    image: '/media/photos/simien-mountains.webp',
   });
 }
 

@@ -26,7 +26,7 @@ export default async function LegalPage({ params }: Props) {
   return (
     <>
       <PageHero
-        image="/media/lake-tana.webp"
+        image="/media/photos/lake-tana.webp"
         eyebrow={t('updated', { date: formatDate(UPDATED, locale) })}
         title={t('privacyTitle')}
         intro={t('privacyIntro')}

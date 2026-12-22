@@ -12,7 +12,7 @@ type Props = { params: Promise<{ locale: AppLocale }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'flights' });
-  return pageMetadata(locale, '/flights', { title: t('metaTitle'), description: t('metaDescription'), image: '/media/danakil-depression.webp' });
+  return pageMetadata(locale, '/flights', { title: t('metaTitle'), description: t('metaDescription'), image: '/media/photos/danakil-depression.webp' });
 }
 
 export default async function FlightsPage({ params }: Props) {
@@ -25,7 +25,7 @@ export default async function FlightsPage({ params }: Props) {
         eyebrow={t('eyebrow')}
         title={t('title')}
         intro={t('intro')}
-        image="/media/blue-nile-gorge.webp"
+        image="/media/photos/blue-nile-gorge.webp"
         crumbs={[{ href: '/', label: nav('home') }, { label: nav('flights') }]}
         compact
       />
