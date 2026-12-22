@@ -62,7 +62,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@nestjs/cli": "^12.0.15",
+    "@nestjs/cli": "^12.1.0",
     "@nestjs/testing": "^12.7.3",
     "@selam/content": "*",
     "@types/bcrypt": "^5.0.2",
@@ -79,6 +79,6 @@
     "supertest": "^7.0.0",
     "ts-node": "^10.9.2",
     "typescript": "5.9.3",
-    "vitest": "^3.2.7"
+    "vitest": "^5.1.2"
   }
 }
