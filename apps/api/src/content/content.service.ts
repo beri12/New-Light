@@ -294,6 +294,10 @@ export class ContentService {
   async settings(): Promise<SiteSettings> {
     const row = await this.prisma.setting.findUnique({ where: { key: 'site' } });
     const stored = (row?.value ?? {}) as Partial<SiteSettings>;
-    return { ...DEFAULT_SETTINGS, ...stored, social: { ...DEFAULT_SETTINGS.social, ...(stored.social ?? {}) } };
+    return {
+      ...DEFAULT_SETTINGS,
+      ...stored,
+      addressTranslations: stored.addressTranslations ?? { ...DEFAULT_SETTINGS.addressTranslations },
+      social: { ...DEFAULT_SETTINGS.social, ...(stored.social ?? {}) } };
   }
 }

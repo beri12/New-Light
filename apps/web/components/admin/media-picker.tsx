@@ -70,7 +70,6 @@ export function MediaPicker({ kind, onPick, onClose }: { kind?: 'IMAGE' | 'VIDEO
               <li key={item.id}>
                 <button type="button" onClick={() => onPick(item.url)} className="group block w-full overflow-hidden rounded-xl border border-line text-start hover:border-forest">
                   {item.kind === 'IMAGE' ? (
-                    // eslint-disable-next-line @next/next/no-img-element
                     <img src={item.url} alt={item.alt ?? ''} className="aspect-[4/3] w-full object-cover" loading="lazy" />
                   ) : (
                     <video src={item.url} className="aspect-[4/3] w-full object-cover" muted />
@@ -93,7 +92,6 @@ export function MediaField({ value, onChange, kind = 'IMAGE', id }: { value: str
     <div className="flex items-start gap-3">
       <div className="size-20 shrink-0 overflow-hidden rounded-xl border border-line bg-sand">
         {value && kind === 'IMAGE' ? (
-          // eslint-disable-next-line @next/next/no-img-element
           <img src={value} alt="" className="size-full object-cover" />
         ) : value ? (
           <video src={value} className="size-full object-cover" muted />

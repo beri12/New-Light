@@ -159,5 +159,5 @@ export function localGallery(locale: AppLocale): GalleryView[] {
 }
 
 export function localSettings(): SiteSettings {
-  return { ...DEFAULT_SETTINGS, social: { ...DEFAULT_SETTINGS.social } };
+  return { ...DEFAULT_SETTINGS, addressTranslations: { ...DEFAULT_SETTINGS.addressTranslations }, social: { ...DEFAULT_SETTINGS.social } };
 }

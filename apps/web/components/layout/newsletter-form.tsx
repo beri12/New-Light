@@ -41,7 +41,7 @@ export function NewsletterForm({ locale }: { locale: string }) {
   }
 
   return (
-    <form onSubmit={submit} noValidate className="w-full">
+    <form method="post" onSubmit={submit} noValidate className="w-full">
       <label htmlFor="newsletter-email" className="sr-only">
         {t('newsletterPlaceholder')}
       </label>

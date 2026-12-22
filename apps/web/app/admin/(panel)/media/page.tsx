@@ -62,7 +62,6 @@ export default function MediaPage() {
           {items.map((item) => (
             <li key={item.id} className="overflow-hidden rounded-2xl border border-line bg-white">
               {item.kind === 'IMAGE' ? (
-                // eslint-disable-next-line @next/next/no-img-element
                 <img src={item.url} alt={item.alt ?? ''} className="aspect-[4/3] w-full object-cover" loading="lazy" />
               ) : <video src={item.url} className="aspect-[4/3] w-full object-cover" muted controls preload="metadata" />}
               <div className="space-y-1 p-3 text-xs">

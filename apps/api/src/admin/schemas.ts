@@ -10,6 +10,7 @@ import { z } from 'zod';
 
 // Strip control characters other than newline and tab; text is always
 // rendered as text (never HTML), so this is hygiene, not the XSS defence.
+// eslint-disable-next-line no-control-regex -- stripping control characters is the point
 const clean = (value: string) => value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim();
 const text = (max: number) => z.string().max(max).transform(clean);
 const opt = (max: number) => text(max).optional();
@@ -169,6 +170,10 @@ export const siteSettingsSchema = z.object({
   contactEmail: z.union([z.email(), z.literal('')]).nullable().transform((value) => value || null),
   contactPhone: phone.nullable().transform((value) => value || null),
   address: opt(300).nullable().transform((value) => value || null),
+  addressTranslations: z
+    .object(Object.fromEntries(LOCALES.filter((l) => l !== 'en').map((l) => [l, opt(300)])))
+    .default({})
+    .transform((value) => Object.fromEntries(Object.entries(value).filter(([, v]) => v))),
   heroVideoUrl: nullableUrl,
   heroVideoMobileUrl: nullableUrl,
   heroPosterUrl: nullableUrl,

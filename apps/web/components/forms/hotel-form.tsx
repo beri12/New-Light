@@ -42,6 +42,7 @@ export function HotelForm({
 
   return (
     <form
+      method="post"
       noValidate
       onSubmit={(event) => {
         event.preventDefault();

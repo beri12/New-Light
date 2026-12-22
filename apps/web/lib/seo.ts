@@ -1,3 +1,4 @@
+import { localAddress } from './format';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_META, type AppLocale } from '@selam/content/locales';
 import type { DestinationView, SiteSettings, TourView } from '@selam/content';
 import type { Metadata } from 'next';
@@ -43,8 +44,8 @@ export function organizationJsonLd(locale: AppLocale, settings: SiteSettings) {
     logo: `${SITE_URL}/icon.svg`,
     image: `${SITE_URL}/media/og-default.jpg`,
     areaServed: { '@type': 'Country', name: 'Ethiopia' },
-    address: settings.address
-      ? { '@type': 'PostalAddress', addressLocality: settings.address, addressCountry: 'ET' }
+    address: localAddress(settings, locale)
+      ? { '@type': 'PostalAddress', addressLocality: localAddress(settings, locale), addressCountry: 'ET' }
       : undefined,
     email: settings.contactEmail ?? undefined,
     telephone: settings.contactPhone ?? undefined,

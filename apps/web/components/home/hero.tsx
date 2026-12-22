@@ -85,7 +85,6 @@ export function Hero({ videoUrl, mobileVideoUrl, posterUrl }: HeroProps) {
   const sx = useSpring(px, { stiffness: 60, damping: 20 });
   const sy = useSpring(py, { stiffness: 60, damping: 20 });
   const farX = useTransform(sx, (value) => value * -18);
-  const farY = useTransform(sy, (value) => value * -12);
   const nearX = useTransform(sx, (value) => value * 26);
   const nearY = useTransform(sy, (value) => value * 18);
 

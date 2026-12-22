@@ -346,7 +346,9 @@ export interface SiteSettings {
   whatsappNumber: string | null;
   contactEmail: string | null;
   contactPhone: string | null;
+  /** English address; the translations below are shown in the other languages. */
   address: string | null;
+  addressTranslations: Partial<Record<AppLocale, string>>;
   heroVideoUrl: string | null;
   heroVideoMobileUrl: string | null;
   heroPosterUrl: string | null;

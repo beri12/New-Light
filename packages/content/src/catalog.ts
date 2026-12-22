@@ -452,6 +452,13 @@ export const DEFAULT_SETTINGS = {
   contactEmail: null,
   contactPhone: null,
   address: 'Addis Ababa, Ethiopia',
+  addressTranslations: {
+    am: 'አዲስ አበባ፣ ኢትዮጵያ',
+    om: 'Finfinnee, Itoophiyaa',
+    ar: 'أديس أبابا، إثيوبيا',
+    es: 'Adís Abeba, Etiopía',
+    fr: 'Addis-Abeba, Éthiopie',
+  },
   heroVideoUrl: '/media/hero.mp4',
   heroVideoMobileUrl: '/media/hero-mobile.mp4',
   heroPosterUrl: img('simien-mountains'),

@@ -11,12 +11,14 @@ interface Settings {
   contactEmail: string | null;
   contactPhone: string | null;
   address: string | null;
+  addressTranslations: Record<string, string | undefined>;
   heroVideoUrl: string | null;
   heroVideoMobileUrl: string | null;
   heroPosterUrl: string | null;
   social: Record<string, string | undefined>;
 }
 const SOCIAL = ['instagram', 'facebook', 'x', 'youtube', 'tiktok'];
+const ADDRESS_LOCALES = [['am', 'Amharic'], ['om', 'Afaan Oromoo'], ['ar', 'Arabic'], ['es', 'Spanish'], ['fr', 'French']] as const;
 
 export default function SettingsPage() {
   const [value, setValue] = useState<Settings | null>(null);
@@ -70,9 +72,20 @@ export default function SettingsPage() {
             <Field label="Phone" error={errors.contactPhone}>
               <input className={inputClass} inputMode="tel" value={value.contactPhone ?? ''} onChange={(e) => set('contactPhone', e.target.value || null)} />
             </Field>
-            <Field label="Address" error={errors.address}>
+            <Field label="Address (English)" error={errors.address}>
               <input className={inputClass} value={value.address ?? ''} onChange={(e) => set('address', e.target.value || null)} />
             </Field>
+            {ADDRESS_LOCALES.map(([code, name]) => (
+              <Field key={code} label={`Address (${name})`} hint={code === 'am' ? 'Any language left empty shows the English address.' : undefined} error={errors[`addressTranslations.${code}`]}>
+                <input
+                  className={inputClass}
+                  dir={code === 'ar' ? 'rtl' : 'ltr'}
+                  lang={code}
+                  value={value.addressTranslations?.[code] ?? ''}
+                  onChange={(e) => set('addressTranslations', { ...value.addressTranslations, [code]: e.target.value })}
+                />
+              </Field>
+            ))}
           </div>
         </Card>
         <Card title="Home page film">

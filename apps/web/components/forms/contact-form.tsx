@@ -14,6 +14,7 @@ export function ContactForm({ whatsappNumber, initialSubject }: { whatsappNumber
 
   return (
     <form
+      method="post"
       noValidate
       onSubmit={(event) => {
         event.preventDefault();

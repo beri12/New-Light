@@ -1,3 +1,4 @@
+import { localAddress } from '@/lib/format';
 import type { AppLocale } from '@selam/content/locales';
 import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import type { Metadata } from 'next';
@@ -34,7 +35,7 @@ export default async function ContactPage({ params, searchParams }: Props) {
   const subject = typeof query.subject === 'string' ? query.subject.slice(0, 160) : undefined;
 
   const details = [
-    settings.address ? { icon: MapPin, label: t('address'), value: settings.address, href: null } : null,
+    localAddress(settings, locale) ? { icon: MapPin, label: t('address'), value: localAddress(settings, locale) as string, href: null } : null,
     settings.contactEmail ? { icon: Mail, label: t('emailLabel'), value: settings.contactEmail, href: `mailto:${settings.contactEmail}` } : null,
     settings.contactPhone ? { icon: Phone, label: t('phoneLabel'), value: settings.contactPhone, href: `tel:${settings.contactPhone.replace(/\s+/g, '')}` } : null,
     wa && settings.whatsappNumber ? { icon: MessageCircle, label: t('whatsappLabel'), value: settings.whatsappNumber, href: wa } : null,

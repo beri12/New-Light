@@ -64,7 +64,6 @@ export function EntityList({ spec }: { spec: EntitySpec }) {
                         if (column.render === 'money') content = `${row.currency ?? 'USD'} ${Number(value).toLocaleString('en')}`;
                         if (column.render === 'image')
                           content = value ? (
-                            // eslint-disable-next-line @next/next/no-img-element
                             <img src={String(value)} alt="" className="h-10 w-14 rounded-lg object-cover" loading="lazy" />
                           ) : <span className="block h-10 w-14 rounded-lg bg-sand" />;
                         const linkCell = index === (spec.columns[0].render === 'image' ? 1 : 0);

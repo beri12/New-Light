@@ -19,6 +19,7 @@ export function FlightForm({ whatsappNumber }: { whatsappNumber: string | null }
 
   return (
     <form
+      method="post"
       noValidate
       onSubmit={(event) => {
         event.preventDefault();

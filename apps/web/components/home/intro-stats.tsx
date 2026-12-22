@@ -5,7 +5,7 @@ import { Parallax } from '../motion/parallax';
 import { Reveal, Stagger, StaggerItem } from '../motion/reveal';
 import { SplitWords } from '../motion/split-words';
 import { Img } from '../ui/img';
-import { intlLocale } from '@/lib/format';
+import { numberLocale } from '@/lib/format';
 
 /** Factual figures only: nothing here is a marketing claim about the agency. */
 export async function IntroStats({ images }: { images: [string | null, string | null] }) {
@@ -33,7 +33,7 @@ export async function IntroStats({ images }: { images: [string | null, string | 
             {stats.map((stat) => (
               <StaggerItem key={stat.label}>
                 <p className="font-[family-name:var(--font-fraunces),Georgia,serif] text-[clamp(2.4rem,4vw,3.4rem)] leading-none text-forest">
-                  <Counter to={stat.value} locale={intlLocale(locale)} suffix={stat.suffix} />
+                  <Counter to={stat.value} locale={numberLocale(locale)} suffix={stat.suffix} />
                 </p>
                 <p className="mt-3 max-w-[14rem] text-sm text-muted">{stat.label}</p>
               </StaggerItem>
