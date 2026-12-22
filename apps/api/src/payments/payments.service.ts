@@ -131,7 +131,7 @@ export class PaymentsService {
       bookingReference: booking.reference,
       amount: toMoneyString(amount),
       currency: booking.currency,
-      description: `Selam Voyages booking ${booking.reference}`,
+      description: `New Light Tour and Travel booking ${booking.reference}`,
       customer: {
         email: booking.user.email,
         firstName: booking.user.profile?.firstName ?? 'Traveller',

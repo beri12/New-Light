@@ -2,7 +2,7 @@
   "name": "travel-platform",
   "private": true,
   "version": "0.1.0",
-  "description": "Selam Voyages - premium travel agency and tourism booking platform",
+  "description": "New Light Tour and Travel - premium travel agency and tourism booking platform",
   "workspaces": [
     "apps/*",
     "packages/*"

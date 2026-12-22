@@ -1,7 +1,7 @@
 {
   "meta": {
-    "siteName": "Selam Voyages",
-    "title": "Selam Voyages · Imala Itoophiyaa keessaa",
+    "siteName": "New Light Tour and Travel",
+    "title": "New Light Tour and Travel · Imala Itoophiyaa keessaa",
     "description": "Imala ajaa'ibsiisaa Itoophiyaa keessaa: bataskaanota kattaa keessaa bocaman, gaarota dhedheeroo, mootummoota durii fi aadaawwan jiraataa, ogeeyyii naannoon kan qophaa'e.",
     "keywords": "imala Itoophiyaa, Laalibalaa, Gaarota Simeen, Daanakil, Sulula Omoo, ejensii imalaa Itoophiyaa"
   },
@@ -291,7 +291,7 @@
     "message": "Fedhii addaa",
     "messagePlaceholder": "Fedhii nyaataa, dhaqqabamummaa, fedhii, kabajaawwan…",
     "tour": "Imala filatame",
-    "consent": "Selam Voyages waa'ee gaaffii kanaa akka na quunnamu nan waliigala.",
+    "consent": "New Light Tour and Travel waa'ee gaaffii kanaa akka na quunnamu nan waliigala.",
     "privacyNote": "Odeeffannoo keessan gaaffii kanaaf deebii kennuuf qofa fayyadamna.",
     "submit": "Gaaffii ergi",
     "sending": "Ergaa jira…",
@@ -399,10 +399,10 @@
   },
   "about": {
     "metaTitle": "Waa'ee keenya",
-    "metaDescription": "Selam Voyages garee qajeelchitootaa fi karoorsitoota imalaa Itoophiyaa kan biyyattii keessatti imala itti gaafatamummaa qabu qopheessuudha.",
+    "metaDescription": "New Light Tour and Travel garee qajeelchitootaa fi karoorsitoota imalaa Itoophiyaa kan biyyattii keessatti imala itti gaafatamummaa qabu qopheessuudha.",
     "eyebrow": "Waa'ee keenya",
     "title": "Nuti Itoophiyaanota; imala mataan keenya imaluu barbaannu qopheessina",
-    "intro": "Selam jechuun nagaa jechuudha; akkasumas nagaa gaafannaa keenya. Ergaa jalqabaa hanga nagaatti dhumaatti akka isinitti dhaga'amu kan hawwinu kanuma.",
+    "intro": "New Light ifa jalqabaa baddaa irratti mul’atu, yeroo hurriin ka’ee biyyi of agarsiistuudha. Imalli nu waliin taasiftan hundi akkasitti akka isinitti dhaga’amu barbaanna, ergaa jalqabaa hanga nagaa dhumaatti.",
     "missionTitle": "Ergama keenya",
     "missionBody": "Gadi fageenya Itoophiyaa of eeggannoon qooduu: imala osoo hin ariifatin, namoota bakkeewwan daawwattan irraa dhufaniin geggeeffamu, kan duuba isaatti waan gaarii dhiisu.",
     "visionTitle": "Mul'ata keenya",
@@ -429,7 +429,7 @@
   },
   "contact": {
     "metaTitle": "Nu quunnamaa",
-    "metaDescription": "Imala keessan Itoophiyaa keessaa karoorfachuuf Selam Voyages quunnamaa.",
+    "metaDescription": "Imala keessan Itoophiyaa keessaa karoorfachuuf New Light Tour and Travel quunnamaa.",
     "eyebrow": "Nu quunnamaa",
     "title": "Waliin haa karoorfannu",
     "intro": "Waan kamiyyuu nu gaafadhaa: gaaffii waa'ee karaa tokkoo, guyyaa ayyaanaa ykn imala jalqabaa kaasee qophaa'u.",
@@ -485,15 +485,15 @@
     "newsletterError": "Amma isin galmeessuu hin dandeenye. Maaloo irra deebi'aa yaalaa.",
     "privacy": "Imaammata dhuunfaa",
     "terms": "Haalawwanii fi dambiiwwan",
-    "rights": "© {year} Selam Voyages. Mirgi hundi seeraan eegamaadha.",
+    "rights": "© {year} New Light Tour and Travel. Mirgi hundi seeraan eegamaadha.",
     "social": "Nu hordofaa"
   },
   "whatsapp": {
     "tooltip": "WhatsApp irratti nu haasofsiisaa",
-    "general": "Akkam Selam Voyages, imala gara Itoophiyaa karoorfachuuf gargaarsa barbaada.",
-    "tour": "Akkam Selam Voyages, imala \"{tour}\" jedhamutti fedhii qaba. Odeeffannoo dabalataa naaf kennuu dandeessuu?",
-    "destination": "Akkam Selam Voyages, {destination} daawwachuu barbaada. Karoorfachuuf na gargaaruu dandeessuu?",
-    "reference": "Akkam Selam Voyages, lakkoofsi wabii gaaffii kootii {reference} dha."
+    "general": "Akkam New Light Tour and Travel, imala gara Itoophiyaa karoorfachuuf gargaarsa barbaada.",
+    "tour": "Akkam New Light Tour and Travel, imala \"{tour}\" jedhamutti fedhii qaba. Odeeffannoo dabalataa naaf kennuu dandeessuu?",
+    "destination": "Akkam New Light Tour and Travel, {destination} daawwachuu barbaada. Karoorfachuuf na gargaaruu dandeessuu?",
+    "reference": "Akkam New Light Tour and Travel, lakkoofsi wabii gaaffii kootii {reference} dha."
   },
   "legal": {
     "privacyTitle": "Imaammata dhuunfaa",

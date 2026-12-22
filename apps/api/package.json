@@ -2,7 +2,7 @@
   "name": "@selam/api",
   "version": "0.1.0",
   "private": true,
-  "description": "Selam Voyages API (NestJS)",
+  "description": "New Light Tour and Travel API (NestJS)",
   "scripts": {
     "build": "nest build",
     "dev": "nest start --watch",

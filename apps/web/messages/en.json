@@ -1,7 +1,7 @@
 {
   "meta": {
-    "siteName": "Selam Voyages",
-    "title": "Selam Voyages · Journeys through Ethiopia",
+    "siteName": "New Light Tour and Travel",
+    "title": "New Light Tour and Travel · Journeys through Ethiopia",
     "description": "Cinematic journeys through Ethiopia: rock-hewn churches, high mountains, ancient kingdoms and living cultures, planned by local specialists.",
     "keywords": "Ethiopia tours, Lalibela, Simien Mountains, Danakil, Omo Valley, Ethiopia travel agency"
   },
@@ -291,7 +291,7 @@
     "message": "Special requirements",
     "messagePlaceholder": "Dietary needs, accessibility, interests, celebrations…",
     "tour": "Selected journey",
-    "consent": "I agree that Selam Voyages may contact me about this enquiry.",
+    "consent": "I agree that New Light Tour and Travel may contact me about this enquiry.",
     "privacyNote": "We use your details only to answer this enquiry.",
     "submit": "Send enquiry",
     "sending": "Sending…",
@@ -399,10 +399,10 @@
   },
   "about": {
     "metaTitle": "About us",
-    "metaDescription": "Selam Voyages is a team of Ethiopian guides and travel planners designing responsible journeys across the country.",
+    "metaDescription": "New Light Tour and Travel is a team of Ethiopian guides and travel planners designing responsible journeys across the country.",
     "eyebrow": "About us",
     "title": "We are Ethiopian, and we design journeys we would take ourselves",
-    "intro": "Selam means peace and is also how we say hello. It is how we hope you feel from the first message to the last farewell.",
+    "intro": "New Light is the first light over the highlands, when the mist lifts and the country shows itself. We want every journey with us to feel like that, from the first message to the last farewell.",
     "missionTitle": "Our mission",
     "missionBody": "To share the depth of Ethiopia with care: unhurried journeys, guided by people from the places you visit, that leave something good behind.",
     "visionTitle": "Our vision",
@@ -429,7 +429,7 @@
   },
   "contact": {
     "metaTitle": "Contact us",
-    "metaDescription": "Contact Selam Voyages to plan your journey through Ethiopia.",
+    "metaDescription": "Contact New Light Tour and Travel to plan your journey through Ethiopia.",
     "eyebrow": "Contact",
     "title": "Let us plan it together",
     "intro": "Ask us anything: a question about a route, a festival date or a trip designed from scratch.",
@@ -485,15 +485,15 @@
     "newsletterError": "We could not subscribe you just now. Please try again.",
     "privacy": "Privacy policy",
     "terms": "Terms and conditions",
-    "rights": "© {year} Selam Voyages. All rights reserved.",
+    "rights": "© {year} New Light Tour and Travel. All rights reserved.",
     "social": "Follow us"
   },
   "whatsapp": {
     "tooltip": "Chat with us on WhatsApp",
-    "general": "Hello Selam Voyages, I would like help planning a trip to Ethiopia.",
-    "tour": "Hello Selam Voyages, I am interested in the journey \"{tour}\". Could you tell me more?",
-    "destination": "Hello Selam Voyages, I would like to visit {destination}. Could you help me plan it?",
-    "reference": "Hello Selam Voyages, my enquiry reference is {reference}."
+    "general": "Hello New Light Tour and Travel, I would like help planning a trip to Ethiopia.",
+    "tour": "Hello New Light Tour and Travel, I am interested in the journey \"{tour}\". Could you tell me more?",
+    "destination": "Hello New Light Tour and Travel, I would like to visit {destination}. Could you help me plan it?",
+    "reference": "Hello New Light Tour and Travel, my enquiry reference is {reference}."
   },
   "legal": {
     "privacyTitle": "Privacy policy",

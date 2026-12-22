@@ -4,7 +4,7 @@ import { adminFonts } from '@/lib/fonts';
 import '../globals.css';
 
 export const metadata: Metadata = {
-  title: { default: 'Admin', template: '%s · Selam Voyages admin' },
+  title: { default: 'Admin', template: '%s · New Light Tour and Travel admin' },
   robots: { index: false, follow: false },
   icons: { icon: '/icon.svg' },
 };

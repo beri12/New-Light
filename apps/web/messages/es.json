@@ -1,7 +1,7 @@
 {
   "meta": {
-    "siteName": "Selam Voyages",
-    "title": "Selam Voyages · Viajes por Etiopía",
+    "siteName": "New Light Tour and Travel",
+    "title": "New Light Tour and Travel · Viajes por Etiopía",
     "description": "Viajes cinematográficos por Etiopía: iglesias excavadas en la roca, altas montañas, reinos antiguos y culturas vivas, organizados por especialistas locales.",
     "keywords": "viajes a Etiopía, Lalibela, montañas Simien, Danakil, valle del Omo, agencia de viajes Etiopía"
   },
@@ -291,7 +291,7 @@
     "message": "Necesidades especiales",
     "messagePlaceholder": "Dieta, accesibilidad, intereses, celebraciones…",
     "tour": "Viaje seleccionado",
-    "consent": "Acepto que Selam Voyages se ponga en contacto conmigo sobre esta consulta.",
+    "consent": "Acepto que New Light Tour and Travel se ponga en contacto conmigo sobre esta consulta.",
     "privacyNote": "Solo usamos tus datos para responder a esta consulta.",
     "submit": "Enviar consulta",
     "sending": "Enviando…",
@@ -399,10 +399,10 @@
   },
   "about": {
     "metaTitle": "Nosotros",
-    "metaDescription": "Selam Voyages es un equipo de guías y planificadores de viajes etíopes que diseña viajes responsables por todo el país.",
+    "metaDescription": "New Light Tour and Travel es un equipo de guías y planificadores de viajes etíopes que diseña viajes responsables por todo el país.",
     "eyebrow": "Nosotros",
     "title": "Somos etíopes y diseñamos los viajes que haríamos nosotros mismos",
-    "intro": "Selam significa paz y también es nuestra forma de decir hola. Es como esperamos que te sientas desde el primer mensaje hasta la última despedida.",
+    "intro": "New Light es la primera luz sobre las tierras altas, cuando se levanta la niebla y el país se deja ver. Queremos que cada viaje con nosotros se sienta así, desde el primer mensaje hasta la última despedida.",
     "missionTitle": "Nuestra misión",
     "missionBody": "Compartir la riqueza de Etiopía con cuidado: viajes sin prisa, guiados por gente de los lugares que visitas, que dejan algo bueno a su paso.",
     "visionTitle": "Nuestra visión",
@@ -429,7 +429,7 @@
   },
   "contact": {
     "metaTitle": "Contacto",
-    "metaDescription": "Contacta con Selam Voyages para planificar tu viaje por Etiopía.",
+    "metaDescription": "Contacta con New Light Tour and Travel para planificar tu viaje por Etiopía.",
     "eyebrow": "Contacto",
     "title": "Planifiquémoslo juntos",
     "intro": "Pregúntanos lo que quieras: una ruta, la fecha de una festividad o un viaje diseñado desde cero.",
@@ -485,15 +485,15 @@
     "newsletterError": "No hemos podido suscribirte ahora. Inténtalo de nuevo.",
     "privacy": "Política de privacidad",
     "terms": "Términos y condiciones",
-    "rights": "© {year} Selam Voyages. Todos los derechos reservados.",
+    "rights": "© {year} New Light Tour and Travel. Todos los derechos reservados.",
     "social": "Síguenos"
   },
   "whatsapp": {
     "tooltip": "Habla con nosotros por WhatsApp",
-    "general": "Hola, Selam Voyages. Me gustaría ayuda para planificar un viaje a Etiopía.",
-    "tour": "Hola, Selam Voyages. Me interesa el viaje «{tour}». ¿Podéis darme más información?",
-    "destination": "Hola, Selam Voyages. Me gustaría visitar {destination}. ¿Podéis ayudarme a planificarlo?",
-    "reference": "Hola, Selam Voyages. La referencia de mi consulta es {reference}."
+    "general": "Hola, New Light Tour and Travel. Me gustaría ayuda para planificar un viaje a Etiopía.",
+    "tour": "Hola, New Light Tour and Travel. Me interesa el viaje «{tour}». ¿Podéis darme más información?",
+    "destination": "Hola, New Light Tour and Travel. Me gustaría visitar {destination}. ¿Podéis ayudarme a planificarlo?",
+    "reference": "Hola, New Light Tour and Travel. La referencia de mi consulta es {reference}."
   },
   "legal": {
     "privacyTitle": "Política de privacidad",

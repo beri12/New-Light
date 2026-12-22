@@ -115,7 +115,7 @@ export function SiteHeader({ menu }: { menu: MenuData }) {
           <Link
             href="/"
             className={`origin-[left_center] transition-transform duration-500 rtl:origin-[right_center] ${scrolled ? 'scale-90' : 'scale-100'}`}
-            aria-label="Selam Voyages"
+            aria-label="New Light Tour and Travel"
           >
             <Logo />
           </Link>

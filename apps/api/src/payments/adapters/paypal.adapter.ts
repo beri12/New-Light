@@ -86,7 +86,7 @@ export class PaypalAdapter implements PaymentAdapter {
           },
         ],
         application_context: {
-          brand_name: 'Selam Voyages',
+          brand_name: 'New Light Tour and Travel',
           user_action: 'PAY_NOW',
           return_url: request.returnUrl,
           cancel_url: request.cancelUrl,

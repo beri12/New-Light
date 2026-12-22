@@ -39,7 +39,7 @@ export default function AdminLogin() {
     <main className="flex min-h-screen items-center justify-center bg-ink p-6">
       <form onSubmit={submit} className="w-full max-w-sm space-y-4 rounded-3xl bg-ivory p-8 shadow-2xl">
         <h1 className="font-display text-3xl">Staff sign in</h1>
-        <p className="text-sm text-muted">Selam Voyages dashboard</p>
+        <p className="text-sm text-muted">New Light Tour and Travel dashboard</p>
         <Field label="Email">
           <input className={inputClass} type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
         </Field>

@@ -1,4 +1,4 @@
-// Selam Voyages - platform data model
+// New Light Tour and Travel - platform data model
 // PostgreSQL + Prisma. Money is always Decimal(12, 2) with an explicit currency.
 // Soft deletion uses deletedAt on the records an operator may need to restore.
 

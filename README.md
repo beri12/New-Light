@@ -1,4 +1,4 @@
-# Selam Voyages
+# New Light Tour and Travel
 
 A multilingual travel agency site for Ethiopia: twelve destinations, nine journeys, hotel and flight
 enquiries, a journal, a gallery and an interactive map, in six languages, with an admin dashboard

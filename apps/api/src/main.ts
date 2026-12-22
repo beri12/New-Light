@@ -40,7 +40,7 @@ async function bootstrap(): Promise<void> {
   app.get(PrismaService).enableShutdownHooks(app);
 
   const swagger = new DocumentBuilder()
-    .setTitle('Selam Voyages API')
+    .setTitle('New Light Tour and Travel API')
     .setDescription('Tours, hotels, vehicles, experiences, events, bookings and payments')
     .setVersion('0.1.0')
     .addBearerAuth()
