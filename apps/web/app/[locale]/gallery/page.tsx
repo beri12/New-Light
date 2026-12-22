@@ -12,7 +12,7 @@ type Props = { params: Promise<{ locale: AppLocale }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'gallery' });
-  return pageMetadata(locale, '/gallery', { title: t('metaTitle'), description: t('metaDescription'), image: '/media/gelada.webp' });
+  return pageMetadata(locale, '/gallery', { title: t('metaTitle'), description: t('metaDescription'), image: '/media/simien-mountains.webp' });
 }
 
 export default async function GalleryPage({ params }: Props) {
@@ -26,7 +26,7 @@ export default async function GalleryPage({ params }: Props) {
         eyebrow={t('eyebrow')}
         title={t('title')}
         intro={t('intro')}
-        image={items.find((item) => item.id === 'gelada')?.url ?? items[0]?.url}
+        image={items.find((item) => item.id === 'simien-mountains')?.url ?? items[0]?.url}
         crumbs={[{ href: '/', label: nav('home') }, { label: nav('gallery') }]}
         compact
       />

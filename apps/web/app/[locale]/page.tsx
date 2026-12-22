@@ -66,7 +66,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: A
         />
       </div>
 
-      <IntroStats images={[image('lalibela'), galleryImage('coffee-ceremony') ?? image('harar')]} />
+      <IntroStats images={[image('lalibela'), image('omo-valley')]} />
 
       <DestinationRail
         destinations={railDestinations}
@@ -137,7 +137,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: A
         </div>
       </section>
 
-      <StoryBand images={[galleryImage('highland-viewpoint') ?? galleryImage('guides-highlands'), galleryImage('highland-village'), galleryImage('timkat')]} />
+      <StoryBand images={[galleryImage('highland-viewpoint'), galleryImage('omo-valley-travellers'), galleryImage('blue-nile-falls')]} />
 
       {/* Gallery strip */}
       <section className="overflow-hidden bg-ivory py-28 sm:py-32">

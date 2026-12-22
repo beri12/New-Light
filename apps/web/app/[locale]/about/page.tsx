@@ -47,7 +47,7 @@ export default async function AboutPage({ params }: Props) {
         eyebrow={t('eyebrow')}
         title={t('title')}
         intro={t('intro')}
-        image="/media/guides-highlands.webp"
+        image="/media/highland-viewpoint.webp"
         crumbs={[{ href: '/', label: nav('home') }, { label: nav('about') }]}
       />
 

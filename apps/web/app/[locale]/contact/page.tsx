@@ -48,7 +48,7 @@ export default async function ContactPage({ params, searchParams }: Props) {
         eyebrow={t('eyebrow')}
         title={t('title')}
         intro={t('intro')}
-        image="/media/coffee-ceremony.webp"
+        image="/media/blue-nile-falls.webp"
         crumbs={[{ href: '/', label: nav('home') }, { label: nav('contact') }]}
         compact
       />

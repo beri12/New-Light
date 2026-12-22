@@ -11,6 +11,15 @@
 | `oromia-farmland-aerial.webp` | Orchards from the air | Visit Oromia (watermark) |
 | `oromo-cultural-dress.webp` | Group in traditional Oromo dress | Not stated: add the photographer in Admin, Gallery, Credit |
 | `highland-viewpoint.webp` | Traveller above highland valleys | Not stated: add the photographer in Admin, Gallery, Credit |
+| `lalibela.webp`, `simien-mountains.webp`, `danakil-depression.webp`, `lake-tana.webp`, `gondar.webp`, `omo-valley.webp`, `blue-nile-falls.webp`, `blue-nile-gorge.webp`, `omo-valley-travellers.webp` | Destination photos supplied in December 2026 | **Not stated.** Confirm you hold a licence for each before launch, and record the photographer in Admin, Gallery, Credit |
+
+These supplied photos are 390 to 680 pixels wide, so they look soft as
+full-screen page backgrounds. Replace them with originals at least 1920 pixels
+wide when you have them, under the same file names.
+
+Photos with a stock-library watermark (Alamy, Getty, iStock, Shutterstock) are
+previews, not licensed files, and are deliberately not used here. Buy the
+licence and upload the clean file instead.
 
 Before launch, confirm you hold permission to use each of these on a commercial
 site, in particular the Visit Oromia material, and that the people pictured
@@ -18,8 +27,9 @@ have agreed to appear.
 
 ## Illustrated placeholders
 
-Every other image here (the destination photos, `gelada`, `coffee-ceremony`,
-`timkat` and the rest) is a stylised drawing made by
+Every other image here (`axum`, `bale-mountains`, `harar`, `addis-ababa`,
+`rift-valley`, `awash-national-park`, `gelada`, `coffee-ceremony`, `timkat`,
+`injera-food`, `guides-highlands`, `highland-village`) is a stylised drawing made by
 `scripts/generate-placeholder-media.mjs`, not a photograph. Replace them with
 photography you hold a licence for:
 

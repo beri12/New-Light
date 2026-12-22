@@ -25,7 +25,7 @@ export default async function FlightsPage({ params }: Props) {
         eyebrow={t('eyebrow')}
         title={t('title')}
         intro={t('intro')}
-        image="/media/danakil-depression.webp"
+        image="/media/blue-nile-gorge.webp"
         crumbs={[{ href: '/', label: nav('home') }, { label: nav('flights') }]}
         compact
       />
