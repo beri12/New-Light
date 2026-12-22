@@ -12,7 +12,7 @@ type Props = { params: Promise<{ locale: AppLocale }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'hotels' });
-  return pageMetadata(locale, '/hotels', { title: t('metaTitle'), description: t('metaDescription'), image: '/media/highland-village.webp' });
+  return pageMetadata(locale, '/hotels', { title: t('metaTitle'), description: t('metaDescription'), image: '/media/photos/gondar.webp' });
 }
 
 export default async function HotelsPage({ params }: Props) {
@@ -30,7 +30,7 @@ export default async function HotelsPage({ params }: Props) {
         eyebrow={t('eyebrow')}
         title={t('title')}
         intro={t('intro')}
-        image="/media/gondar.webp"
+        image="/media/photos/gondar.webp"
         crumbs={[{ href: '/', label: nav('home') }, { label: nav('hotels') }]}
         compact
       />

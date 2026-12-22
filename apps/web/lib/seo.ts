@@ -42,7 +42,7 @@ export function organizationJsonLd(locale: AppLocale, settings: SiteSettings) {
     name: 'New Light Tour and Travel',
     url: `${SITE_URL}/${locale}`,
     logo: `${SITE_URL}/icon.svg`,
-    image: `${SITE_URL}/media/og-default.jpg`,
+    image: `${SITE_URL}/media/og-new-light.jpg`,
     areaServed: { '@type': 'Country', name: 'Ethiopia' },
     address: localAddress(settings, locale)
       ? { '@type': 'PostalAddress', addressLocality: localAddress(settings, locale), addressCountry: 'ET' }

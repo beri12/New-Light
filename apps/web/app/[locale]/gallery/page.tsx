@@ -12,7 +12,7 @@ type Props = { params: Promise<{ locale: AppLocale }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'gallery' });
-  return pageMetadata(locale, '/gallery', { title: t('metaTitle'), description: t('metaDescription'), image: '/media/simien-mountains.webp' });
+  return pageMetadata(locale, '/gallery', { title: t('metaTitle'), description: t('metaDescription'), image: '/media/photos/simien-mountains.webp' });
 }
 
 export default async function GalleryPage({ params }: Props) {
