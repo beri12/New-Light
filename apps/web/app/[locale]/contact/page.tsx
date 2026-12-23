@@ -1,4 +1,4 @@
-import { localAddress } from '@/lib/format';
+import { formatPhone, localAddress } from '@/lib/format';
 import type { AppLocale } from '@selam/content/locales';
 import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import type { Metadata } from 'next';
@@ -35,10 +35,10 @@ export default async function ContactPage({ params, searchParams }: Props) {
   const subject = typeof query.subject === 'string' ? query.subject.slice(0, 160) : undefined;
 
   const details = [
-    localAddress(settings, locale) ? { icon: MapPin, label: t('address'), value: localAddress(settings, locale) as string, href: null } : null,
+    localAddress(settings, locale) ? { icon: MapPin, label: t('address'), value: localAddress(settings, locale) as string, href: settings.mapUrl } : null,
     settings.contactEmail ? { icon: Mail, label: t('emailLabel'), value: settings.contactEmail, href: `mailto:${settings.contactEmail}` } : null,
-    settings.contactPhone ? { icon: Phone, label: t('phoneLabel'), value: settings.contactPhone, href: `tel:${settings.contactPhone.replace(/\s+/g, '')}` } : null,
-    wa && settings.whatsappNumber ? { icon: MessageCircle, label: t('whatsappLabel'), value: settings.whatsappNumber, href: wa } : null,
+    settings.contactPhone ? { icon: Phone, label: t('phoneLabel'), value: formatPhone(settings.contactPhone), href: `tel:${settings.contactPhone.replace(/\s+/g, '')}` } : null,
+    wa && settings.whatsappNumber ? { icon: MessageCircle, label: t('whatsappLabel'), value: formatPhone(settings.whatsappNumber), href: wa } : null,
     { icon: Clock, label: t('hours'), value: t('hoursValue'), href: null },
   ].filter((item): item is NonNullable<typeof item> => Boolean(item));
 
@@ -65,7 +65,7 @@ export default async function ContactPage({ params, searchParams }: Props) {
                   {item.href ? (
                     <a
                       href={item.href}
-                      dir={item.icon === Phone || item.icon === MessageCircle ? 'ltr' : undefined}
+                      dir={item.icon === Phone || item.icon === MessageCircle || item.icon === Mail ? 'ltr' : undefined}
                       className="mt-1 block font-medium text-ink hover:text-forest"
                       {...(item.href.startsWith('https') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                     >
@@ -86,6 +86,33 @@ export default async function ContactPage({ params, searchParams }: Props) {
           </Reveal>
         </div>
       </section>
+      {settings.mapQuery || settings.mapUrl ? (
+        <section className="bg-ivory pb-24" aria-labelledby="map-title">
+          <div className="container-page">
+            <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+              <h2 id="map-title" className="display-md text-ink">{t('mapTitle')}</h2>
+              {settings.mapUrl ? (
+                <a href={settings.mapUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+                  <MapPin className="size-4" aria-hidden="true" />
+                  {t('openMap')}
+                </a>
+              ) : null}
+            </div>
+            {settings.mapQuery ? (
+              <Reveal className="overflow-hidden rounded-[var(--radius-card)] border border-line bg-white shadow-[0_40px_80px_-50px_rgba(11,43,32,0.5)]">
+                <iframe
+                  title={t('mapTitle')}
+                  src={`https://www.google.com/maps?q=${encodeURIComponent(settings.mapQuery)}&z=16&hl=${locale}&output=embed`}
+                  className="block h-[420px] w-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+              </Reveal>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
     </>
   );
 }

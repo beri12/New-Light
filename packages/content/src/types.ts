@@ -355,6 +355,10 @@ export interface SiteSettings {
   heroVideoUrl: string | null;
   heroVideoMobileUrl: string | null;
   heroPosterUrl: string | null;
+  /** Google Maps link for the office, opened from the address. */
+  mapUrl: string | null;
+  /** What the embedded map shows: "lat,lng" or a place name. */
+  mapQuery: string | null;
   social: Partial<Record<'instagram' | 'facebook' | 'x' | 'youtube' | 'tiktok', string>>;
 }
 

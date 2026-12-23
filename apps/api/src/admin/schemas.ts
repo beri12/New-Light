@@ -177,6 +177,12 @@ export const siteSettingsSchema = z.object({
   heroVideoUrl: nullableUrl,
   heroVideoMobileUrl: nullableUrl,
   heroPosterUrl: nullableUrl,
+  mapUrl: z
+    .union([z.literal(''), z.string().max(500).regex(/^https:\/\/[^\s<>"]+$/, 'Use an https:// link')])
+    .nullable()
+    .default(null)
+    .transform((value) => value || null),
+  mapQuery: opt(200).nullable().default(null).transform((value) => value || null),
   social: z
     .object(Object.fromEntries(['instagram', 'facebook', 'x', 'youtube', 'tiktok'].map((key) => [key, z.union([z.literal(''), z.string().regex(/^https:\/\/[^\s<>"]+$/)]).optional()])))
     .default({}),

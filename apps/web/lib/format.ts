@@ -98,3 +98,15 @@ export function localAddress(
 ): string | null {
   return settings.addressTranslations?.[locale] || settings.address;
 }
+
+/**
+ * Display form of a stored phone number (stored without spaces):
+ * Ethiopian numbers as "+251 91 396 1925", others with the + added.
+ */
+export function formatPhone(value: string | null | undefined): string {
+  if (!value) return '';
+  const digits = value.replace(/[^\d]/g, '');
+  const et = digits.match(/^251(\d{2})(\d{3})(\d{4})$/);
+  if (et) return `+251 ${et[1]} ${et[2]} ${et[3]}`;
+  return value.startsWith('+') ? value : `+${digits}`;
+}

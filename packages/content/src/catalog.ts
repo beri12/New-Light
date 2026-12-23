@@ -478,10 +478,10 @@ export const GALLERY = [
 export type GalleryId = (typeof GALLERY)[number]['id'];
 
 export const DEFAULT_SETTINGS = {
-  // Deliberately empty: the number is configured in the admin dashboard.
-  whatsappNumber: null,
-  contactEmail: null,
-  contactPhone: null,
+  // The operator's own details. Change them in Admin, Settings.
+  whatsappNumber: '+251963434635',
+  contactEmail: 'newlighttourandtravel@gmail.com',
+  contactPhone: '+251913961925',
   address: 'Addis Ababa, Ethiopia',
   addressTranslations: {
     am: 'አዲስ አበባ፣ ኢትዮጵያ',
@@ -493,5 +493,7 @@ export const DEFAULT_SETTINGS = {
   heroVideoUrl: '/media/film/ilkee.mp4',
   heroVideoMobileUrl: '/media/film/ilkee-mobile.mp4',
   heroPosterUrl: '/media/photos/ilkee-poster.webp',
+  mapUrl: 'https://maps.app.goo.gl/SQovd7cH7Nxhgf9G9',
+  mapQuery: null as string | null,
   social: {},
 };
