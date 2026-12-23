@@ -442,7 +442,9 @@
     "whatsappLabel": "WhatsApp",
     "hours": "Opening hours",
     "hoursValue": "Monday to Saturday, 8:30 to 18:00 (East Africa Time)",
-    "notConfigured": "Contact details will appear here once they are set in the dashboard."
+    "notConfigured": "Contact details will appear here once they are set in the dashboard.",
+    "mapTitle": "Find us",
+    "openMap": "Open in Google Maps"
   },
   "faq": {
     "metaTitle": "Frequently asked questions",

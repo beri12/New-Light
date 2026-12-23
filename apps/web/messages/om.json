@@ -442,7 +442,9 @@
     "whatsappLabel": "WhatsApp",
     "hours": "Sa'aatii hojii",
     "hoursValue": "Wiixata hanga Sanbata, 8:30 hanga 18:00 (sa'aatii Afrikaa Bahaa)",
-    "notConfigured": "Odeeffannoon quunnamtii erga gabatee bulchiinsaa keessatti galmaa'ee booda asitti mul'ata."
+    "notConfigured": "Odeeffannoon quunnamtii erga gabatee bulchiinsaa keessatti galmaa'ee booda asitti mul'ata.",
+    "mapTitle": "Bakka keenya",
+    "openMap": "Google Maps irratti bani"
   },
   "faq": {
     "metaTitle": "Gaaffilee irra deddeebi'aman",

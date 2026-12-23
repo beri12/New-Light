@@ -478,20 +478,23 @@ export const GALLERY = [
 export type GalleryId = (typeof GALLERY)[number]['id'];
 
 export const DEFAULT_SETTINGS = {
-  // Deliberately empty: the number is configured in the admin dashboard.
-  whatsappNumber: null,
-  contactEmail: null,
-  contactPhone: null,
-  address: 'Addis Ababa, Ethiopia',
+  // The operator's own details. Change them in Admin, Settings.
+  whatsappNumber: '+251963434635',
+  contactEmail: 'newlighttourandtravel@gmail.com',
+  contactPhone: '+251913961925',
+  // The office, at the pin in the Google Maps link below.
+  address: 'Robe, Bale, Oromia, Ethiopia',
   addressTranslations: {
-    am: 'አዲስ አበባ፣ ኢትዮጵያ',
-    om: 'Finfinnee, Itoophiyaa',
-    ar: 'أديس أبابا، إثيوبيا',
-    es: 'Adís Abeba, Etiopía',
-    fr: 'Addis-Abeba, Éthiopie',
+    am: 'ሮቤ፣ ባሌ፣ ኦሮሚያ፣ ኢትዮጵያ',
+    om: 'Roobee, Baalee, Oromiyaa, Itoophiyaa',
+    ar: 'روبي، بالي، أوروميا، إثيوبيا',
+    es: 'Robe, Bale, Oromía, Etiopía',
+    fr: 'Robe, Bale, Oromia, Éthiopie',
   },
   heroVideoUrl: '/media/film/ilkee.mp4',
   heroVideoMobileUrl: '/media/film/ilkee-mobile.mp4',
   heroPosterUrl: '/media/photos/ilkee-poster.webp',
+  mapUrl: 'https://maps.app.goo.gl/SQovd7cH7Nxhgf9G9',
+  mapQuery: '7.140419,39.996838' as string | null,
   social: {},
 };

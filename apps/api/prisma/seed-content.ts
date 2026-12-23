@@ -201,6 +201,20 @@ export async function seedContent(prisma: Db, vendorId: string, authorId: string
         changed = true;
       }
     }
+    // Contact details and the map link: fill in what is still empty, never
+    // overwrite what the operator saved in the admin.
+    // The old placeholder address moves to the office address, in every language.
+    if (value.address === 'Addis Ababa, Ethiopia') {
+      value.address = DEFAULT_SETTINGS.address;
+      value.addressTranslations = { ...DEFAULT_SETTINGS.addressTranslations };
+      changed = true;
+    }
+    for (const field of ['whatsappNumber', 'contactEmail', 'contactPhone', 'mapUrl', 'mapQuery'] as const) {
+      if ((value[field] === null || value[field] === undefined || value[field] === '') && DEFAULT_SETTINGS[field]) {
+        value[field] = DEFAULT_SETTINGS[field];
+        changed = true;
+      }
+    }
     if (changed) await prisma.setting.update({ where: { key: 'site' }, data: { value: value as object } });
   }
 

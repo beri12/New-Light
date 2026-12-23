@@ -1,3 +1,4 @@
+import { DEFAULT_SETTINGS } from '@selam/content';
 import type { AppLocale } from '@selam/content/locales';
 import type { TourCategory } from '@selam/content/types';
 import { ArrowUpRight } from 'lucide-react';
@@ -22,6 +23,7 @@ import { SectionHeading } from '@/components/ui/section-heading';
 import { TourCard } from '@/components/ui/tour-card';
 import { Link } from '@/i18n/navigation';
 import { getDestinations, getGallery, getPosts, getSettings, getTestimonials, getTours } from '@/lib/content';
+import { existingMedia } from '@/lib/media';
 import { alternatesFor } from '@/lib/seo';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: AppLocale }> }): Promise<Metadata> {
@@ -57,7 +59,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: A
 
   return (
     <>
-      <Hero videoUrl={settings.heroVideoUrl} mobileVideoUrl={settings.heroVideoMobileUrl} posterUrl={settings.heroPosterUrl} />
+      <Hero
+        videoUrl={existingMedia(settings.heroVideoUrl, DEFAULT_SETTINGS.heroVideoUrl)}
+        mobileVideoUrl={existingMedia(settings.heroVideoMobileUrl, DEFAULT_SETTINGS.heroVideoMobileUrl)}
+        posterUrl={existingMedia(settings.heroPosterUrl, DEFAULT_SETTINGS.heroPosterUrl)}
+        fallbackVideoUrl={DEFAULT_SETTINGS.heroVideoUrl}
+        fallbackMobileVideoUrl={DEFAULT_SETTINGS.heroVideoMobileUrl}
+      />
 
       <div className="container-page">
         <SearchPanel

@@ -22,6 +22,9 @@ interface HeroProps {
   videoUrl: string | null;
   mobileVideoUrl: string | null;
   posterUrl: string | null;
+  /** The bundled film, used when the configured one fails to load. */
+  fallbackVideoUrl: string;
+  fallbackMobileVideoUrl: string;
 }
 
 /**
@@ -29,7 +32,9 @@ interface HeroProps {
  * makes sense: not for reduced motion, not on Save-Data or slow connections,
  * and a lighter file on small screens. The poster is always the first paint.
  */
-export function Hero({ videoUrl, mobileVideoUrl, posterUrl }: HeroProps) {
+export function Hero({ videoUrl, mobileVideoUrl, posterUrl, fallbackVideoUrl, fallbackMobileVideoUrl }: HeroProps) {
+  const FALLBACK_FILM = fallbackVideoUrl;
+  const FALLBACK_MOBILE = fallbackMobileVideoUrl;
   const t = useTranslations('hero');
   const reduced = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
@@ -37,16 +42,16 @@ export function Hero({ videoUrl, mobileVideoUrl, posterUrl }: HeroProps) {
   const [source, setSource] = useState<string | null>(null);
   // Wide screens show the portrait film in a frame; narrower ones fill the screen with it.
   const [framed, setFramed] = useState(false);
-  const [playing, setPlaying] = useState(true);
+  const [playing, setPlaying] = useState(false);
 
   // Pick the right film for this device and connection, after hydration.
+  // Reduced motion still gets the film, but it waits for the play button.
   useEffect(() => {
-    if (reduced) return;
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
     if (connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType ?? '')) return;
     const small = window.matchMedia('(max-width: 767px)').matches;
-    setSource(small ? mobileVideoUrl ?? videoUrl : videoUrl);
-  }, [reduced, videoUrl, mobileVideoUrl]);
+    setSource(small ? (mobileVideoUrl ?? videoUrl ?? FALLBACK_MOBILE) : (videoUrl ?? FALLBACK_FILM));
+  }, [videoUrl, mobileVideoUrl, FALLBACK_FILM, FALLBACK_MOBILE]);
 
   useEffect(() => {
     const wide = window.matchMedia('(min-width: 1024px)');
@@ -56,26 +61,56 @@ export function Hero({ videoUrl, mobileVideoUrl, posterUrl }: HeroProps) {
     return () => wide.removeEventListener('change', update);
   }, []);
 
-  // Pause the film when the hero is off screen, to save battery.
+  // Start the film once its element exists. Muted is set on the element
+  // itself, before play(): browsers only allow autoplay for muted video, and
+  // React's muted prop is not always applied in time.
   useEffect(() => {
     const video = videoRef.current;
+    if (!video || !source) return;
+    video.defaultMuted = true;
+    video.muted = true;
+    video.setAttribute('muted', '');
+    if (reduced) {
+      setPlaying(false);
+      return;
+    }
+    const start = () => {
+      video.play().then(() => setPlaying(true), () => setPlaying(false));
+    };
+    if (video.readyState >= 2) start();
+    else video.addEventListener('canplay', start, { once: true });
+    return () => video.removeEventListener('canplay', start);
+  }, [source, framed, reduced]);
+
+  // Pause the film when the hero is off screen, to save battery.
+  useEffect(() => {
     const section = sectionRef.current;
-    if (!video || !section) return;
+    if (!section || !source) return;
     const observer = new IntersectionObserver(([entry]) => {
-      if (!playing) return;
+      const video = videoRef.current;
+      if (!video || !playing) return;
       if (entry.isIntersecting) void video.play().catch(() => undefined);
       else video.pause();
     });
     observer.observe(section);
     return () => observer.disconnect();
-  }, [source, playing]);
+  }, [source, playing, framed]);
+
+  // A film URL that no longer exists (an old setting) falls back to the
+  // bundled film; if that fails too, the poster stays.
+  function onFilmError() {
+    const small = window.matchMedia('(max-width: 767px)').matches;
+    const fallback = small ? FALLBACK_MOBILE : FALLBACK_FILM;
+    setSource((current) => (current && current !== fallback ? fallback : null));
+    setPlaying(false);
+  }
 
   function toggle() {
     const video = videoRef.current;
     if (!video) return;
     if (video.paused) {
-      void video.play();
-      setPlaying(true);
+      video.muted = true;
+      video.play().then(() => setPlaying(true), () => setPlaying(false));
     } else {
       video.pause();
       setPlaying(false);
@@ -104,9 +139,10 @@ export function Hero({ videoUrl, mobileVideoUrl, posterUrl }: HeroProps) {
       className={className}
       src={source ?? undefined}
       poster={posterUrl ?? undefined}
-      autoPlay
+      autoPlay={!reduced}
       muted
       loop
+      onError={onFilmError}
       playsInline
       preload="metadata"
       aria-hidden="true"

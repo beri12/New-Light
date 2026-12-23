@@ -1,4 +1,4 @@
-import { localAddress } from '@/lib/format';
+import { formatPhone, localAddress } from '@/lib/format';
 import type { SiteSettings } from '@selam/content';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { getLocale, getTranslations } from 'next-intl/server';
@@ -101,7 +101,13 @@ export async function SiteFooter({
               {localAddress(settings, locale) ? (
                 <li className="flex gap-2.5">
                   <MapPin className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
-                  {localAddress(settings, locale)}
+                  {settings.mapUrl ? (
+                    <a href={settings.mapUrl} target="_blank" rel="noopener noreferrer" className="hover:text-gold">
+                      {localAddress(settings, locale)}
+                    </a>
+                  ) : (
+                    localAddress(settings, locale)
+                  )}
                 </li>
               ) : null}
               {settings.contactEmail ? (
@@ -116,7 +122,7 @@ export async function SiteFooter({
                 <li className="flex gap-2.5">
                   <Phone className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
                   <a href={`tel:${settings.contactPhone.replace(/\s+/g, '')}`} dir="ltr" className="hover:text-gold">
-                    {settings.contactPhone}
+                    {formatPhone(settings.contactPhone)}
                   </a>
                 </li>
               ) : null}

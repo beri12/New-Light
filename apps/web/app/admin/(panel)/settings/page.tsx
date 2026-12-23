@@ -15,6 +15,8 @@ interface Settings {
   heroVideoUrl: string | null;
   heroVideoMobileUrl: string | null;
   heroPosterUrl: string | null;
+  mapUrl: string | null;
+  mapQuery: string | null;
   social: Record<string, string | undefined>;
 }
 const SOCIAL = ['instagram', 'facebook', 'x', 'youtube', 'tiktok'];
@@ -86,6 +88,12 @@ export default function SettingsPage() {
                 />
               </Field>
             ))}
+            <Field label="Google Maps link" hint="From Google Maps: Share, Copy link. The address on the site opens it." error={errors.mapUrl}>
+              <input className={inputClass} placeholder="https://maps.app.goo.gl/…" value={value.mapUrl ?? ''} onChange={(e) => set('mapUrl', e.target.value || null)} />
+            </Field>
+            <Field label="Map location" hint="What the map on the contact page shows: coordinates such as 9.0108,38.7613 (in Google Maps, right-click the place and copy them), or the full address." error={errors.mapQuery}>
+              <input className={inputClass} placeholder="9.0108,38.7613" value={value.mapQuery ?? ''} onChange={(e) => set('mapQuery', e.target.value || null)} />
+            </Field>
           </div>
         </Card>
         <Card title="Home page film">

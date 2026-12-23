@@ -442,7 +442,9 @@
     "whatsappLabel": "WhatsApp",
     "hours": "Horario",
     "hoursValue": "De lunes a sábado, de 8:30 a 18:00 (hora de África Oriental)",
-    "notConfigured": "Los datos de contacto aparecerán aquí cuando se configuren en el panel."
+    "notConfigured": "Los datos de contacto aparecerán aquí cuando se configuren en el panel.",
+    "mapTitle": "Dónde estamos",
+    "openMap": "Abrir en Google Maps"
   },
   "faq": {
     "metaTitle": "Preguntas frecuentes",
