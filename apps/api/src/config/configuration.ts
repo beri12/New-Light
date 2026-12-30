@@ -60,13 +60,13 @@ const toList = (value: string | undefined): string[] =>
 
 export default (): AppConfig => ({
   nodeEnv: process.env.NODE_ENV ?? 'development',
-  port: toInt(process.env.API_PORT, 4000),
+  port: toInt(process.env.API_PORT ?? process.env.PORT, 4000),
   globalPrefix: process.env.API_GLOBAL_PREFIX ?? 'api',
   apiPublicUrl: process.env.API_PUBLIC_URL ?? 'http://localhost:4000',
   webPublicUrl: process.env.WEB_PUBLIC_URL ?? 'http://localhost:3000',
   corsOrigins: toList(process.env.CORS_ORIGINS).length
     ? toList(process.env.CORS_ORIGINS)
-    : ['http://localhost:3000'],
+    : [(process.env.WEB_PUBLIC_URL ?? 'http://localhost:3000').replace(/\/$/, '')],
   jwt: {
     accessSecret: process.env.JWT_ACCESS_SECRET ?? '',
     accessTtl: process.env.JWT_ACCESS_TTL ?? '15m',

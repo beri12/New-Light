@@ -9,6 +9,9 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   output: process.env.NEXT_OUTPUT_STANDALONE === '1' ? 'standalone' : undefined,
   transpilePackages: ['@selam/shared-types', '@selam/content'],
+  // Admin uploads pass through this app. The default cuts bodies off at 10 MB,
+  // below the API's own limit of 80 MB for videos (UPLOAD_MAX_VIDEO_MB).
+  experimental: { proxyClientMaxBodySize: '85mb' },
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [

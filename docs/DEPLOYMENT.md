@@ -32,7 +32,7 @@ disables request buffering, because signatures are computed over the bytes as se
 
 `vercel.json` makes Vercel build only the website (`npm run build:web`). Leave the project's Root
 Directory empty. The API is a long-running server (WebSockets, scheduled jobs, local uploads), so host
-it elsewhere, for example with `infrastructure/docker/api.Dockerfile`.
+it elsewhere, for example with `infrastructure/docker/api.Dockerfile`. [GO-LIVE.md](GO-LIVE.md) has the full steps.
 
 Set `NEXT_PUBLIC_API_URL` (for example `https://api.example.com/api`) in the Vercel project and
 redeploy. Without it, pages show the bundled content, but enquiry forms, newsletter sign-up and the
