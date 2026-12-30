@@ -13,6 +13,7 @@
   "scripts": {
     "dev": "concurrently -n api,web -c green,yellow \"npm run dev -w @selam/api\" \"npm run dev -w @selam/web\"",
     "build": "npm run build -w @selam/shared-types && npm run build -w @selam/api && npm run build -w @selam/web",
+    "build:web": "npm run build -w @selam/shared-types && npm run build -w @selam/web",
     "lint": "eslint .",
     "test": "npm run test --workspaces --if-present",
     "test:e2e": "npm run test:e2e -w @selam/web",

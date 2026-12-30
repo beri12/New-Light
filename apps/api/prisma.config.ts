@@ -1,6 +1,6 @@
 import path from 'node:path';
 import { config } from 'dotenv';
-import { defineConfig, env } from 'prisma/config';
+import { defineConfig } from 'prisma/config';
 
 /**
  * Prisma 7 reads connection details from here, not from schema.prisma.
@@ -17,6 +17,8 @@ export default defineConfig({
     seed: 'ts-node --transpile-only prisma/seed.ts',
   },
   datasource: {
-    url: env('DATABASE_URL'),
+    // Not env(): that throws when unset, and `prisma generate` runs in builds
+    // that have no database. Commands that connect still fail without it.
+    url: process.env.DATABASE_URL ?? '',
   },
 });

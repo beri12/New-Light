@@ -3,7 +3,13 @@ import { DEFAULT_LOCALE, LOCALES, LOCALE_META, type AppLocale } from '@selam/con
 import type { DestinationView, SiteSettings, TourView } from '@selam/content';
 import type { Metadata } from 'next';
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/$/, '');
+// On Vercel, fall back to the project's production domain so canonical links and
+// the sitemap never point at localhost.
+const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ?? (vercelUrl ? `https://${vercelUrl}` : 'http://localhost:3000')
+).replace(/\/$/, '');
 
 /** Canonical plus one hreflang alternate per language, and x-default. */
 export function alternatesFor(locale: AppLocale, path: string): Metadata['alternates'] {
