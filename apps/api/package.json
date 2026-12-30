@@ -18,7 +18,7 @@
     "prisma:seed": "ts-node --transpile-only prisma/seed.ts",
     "prisma:validate": "prisma validate",
     "build:content": "npm --prefix ../../packages/content run build",
-    "prebuild": "npm run build:content",
+    "prebuild": "npm run prisma:generate && npm run build:content",
     "predev": "npm run build:content",
     "preprisma:seed": "npm run build:content",
     "pretest": "npm run build:content"
