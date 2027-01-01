@@ -40,3 +40,25 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f infrastructure/docker/web.Dockerfile -t web .
+      - run: docker build -f infrastructure/docker/api.Dockerfile -t api .
+      - name: Start the API on an empty database
+        run: |
+          docker network create net
+          docker run -d --name db --network net -e POSTGRES_PASSWORD=ci -e POSTGRES_DB=ci postgres:17-alpine
+          timeout 60 sh -c 'until docker exec db pg_isready -h localhost -U postgres; do sleep 1; done'
+          docker volume create uploads
+          docker run -d --name api --network net -p 4000:4000 -v uploads:/var/data \
+            -e PORT=4000 -e UPLOAD_DIR=/var/data/uploads \
+            -e DATABASE_URL=postgresql://postgres:ci@db:5432/ci \
+            -e JWT_ACCESS_SECRET=ci_access_secret_value_for_tests_only \
+            -e JWT_REFRESH_SECRET=ci_refresh_secret_value_for_tests_only \
+            -e ADMIN_EMAIL=ci@example.com -e ADMIN_PASSWORD=ci-only-password api
+          timeout 60 sh -c 'until curl -sf localhost:4000/api/health; do sleep 1; done' || { docker logs api; exit 1; }
+          curl -sf "localhost:4000/api/content/tours?locale=en" | grep -q slug
+          docker exec api sh -c 'test "$(stat -c %U /var/data/uploads)" = node && ps -o user,args | grep -q "^node .*main.js"'

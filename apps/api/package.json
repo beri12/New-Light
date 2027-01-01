@@ -16,6 +16,7 @@
     "prisma:deploy": "prisma migrate deploy",
     "prisma:reset": "prisma migrate reset --force",
     "prisma:seed": "ts-node --transpile-only prisma/seed.ts",
+    "bootstrap": "node dist/apps/api/prisma/bootstrap.js",
     "prisma:validate": "prisma validate",
     "build:content": "npm --prefix ../../packages/content run build",
     "prebuild": "npm run prisma:generate && npm run build:content",

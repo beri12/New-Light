@@ -19,7 +19,7 @@ RUN cd apps/api && npx prisma generate && cd /app \
 
 FROM node:22-alpine AS runtime
 WORKDIR /app
-RUN apk add --no-cache openssl tini
+RUN apk add --no-cache openssl su-exec tini
 ENV NODE_ENV=production
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/apps/api/dist ./apps/api/dist
@@ -32,9 +32,11 @@ COPY --from=build /app/packages/content ./packages/content
 RUN mkdir -p /app/apps/api/uploads && chown node /app/apps/api/uploads
 WORKDIR /app/apps/api
 
-# Run as the node user rather than root.
-USER node
+# The entrypoint fixes the upload folder's owner, then runs as the node user.
+COPY infrastructure/docker/api-entrypoint.sh /usr/local/bin/api-entrypoint
+RUN chmod +x /usr/local/bin/api-entrypoint
 EXPOSE 4000
-ENTRYPOINT ["/sbin/tini", "--"]
-# Migrations run before the server starts, so a deploy never serves an old schema.
-CMD ["sh", "-c", "npx prisma migrate deploy && node dist/apps/api/src/main.js"]
+ENTRYPOINT ["/sbin/tini", "--", "api-entrypoint"]
+# Migrations and first-run setup finish before the server starts, so a deploy
+# never serves an old schema or an empty site.
+CMD ["sh", "-c", "npx prisma migrate deploy && node dist/apps/api/prisma/bootstrap.js && exec node dist/apps/api/src/main.js"]

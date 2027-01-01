@@ -31,8 +31,8 @@ export default tseslint.config(
     },
   },
   {
-    // The seed script and tests are allowed to log and to use loose types.
-    files: ['apps/api/prisma/seed.ts', '**/*.spec.ts'],
+    // The seed and setup scripts and tests are allowed to log and to use loose types.
+    files: ['apps/api/prisma/seed.ts', 'apps/api/prisma/bootstrap.ts', '**/*.spec.ts'],
     rules: { 'no-console': 'off', '@typescript-eslint/no-explicit-any': 'off' },
   },
   {

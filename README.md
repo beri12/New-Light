@@ -265,6 +265,7 @@ Open, in the order worth doing them:
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) - modules, data flow, decisions
 - [docs/API.md](docs/API.md) - endpoints and the booking sequence
+- [docs/GO-LIVE.md](docs/GO-LIVE.md) - put the whole site online with Vercel and Render, step by step
 - [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) - environments, secrets, webhook setup
 - [docs/SECURITY.md](docs/SECURITY.md) - what is in place and what to do before launch
 - [docs/LOCAL-SETUP.md](docs/LOCAL-SETUP.md) - run, migrate and test on your own computer, step by step

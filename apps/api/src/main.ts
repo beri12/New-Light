@@ -5,6 +5,7 @@ import type { NestExpressApplication } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import helmet from 'helmet';
 import { AppModule } from './app.module';
+import { clientIpFromWeb, trustProxy } from './common/client-ip';
 import { PrismaService } from './prisma/prisma.service';
 
 async function bootstrap(): Promise<void> {
@@ -20,7 +21,8 @@ async function bootstrap(): Promise<void> {
   // Requests arrive through the web app's /api rewrite. Trust only the proxy
   // hops configured (default: loopback) so X-Forwarded-For cannot be spoofed
   // to dodge rate limits.
-  app.set('trust proxy', process.env.TRUST_PROXY ?? 'loopback');
+  app.set('trust proxy', trustProxy(process.env.TRUST_PROXY));
+  app.use(clientIpFromWeb(process.env.REVALIDATE_SECRET));
 
   app.setGlobalPrefix(config.get<string>('globalPrefix', 'api'));
   app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
